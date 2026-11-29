@@ -29,16 +29,54 @@ func _init() -> void:
 	
 	var texture := TextureRect.new()
 	texture.name = &"Icon"
-	texture.custom_minimum_size.y = 140
+	texture.custom_minimum_size.y = 130
 	texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	texture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	v_box.add_child(texture)
 	
+	var overlay := Control.new()
+	overlay.name = &"O"
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(overlay)
+	
+	var left_arrow := Button.new()
+	left_arrow.name = &"LeftArrow"
+	left_arrow.text = "<"
+	left_arrow.add_theme_font_size_override("font_size", 40)
+	left_arrow.set_anchors_and_offsets_preset.call_deferred(Control.PRESET_BOTTOM_LEFT)
+	left_arrow.pressed.connect(func(): get_parent().move_child(self, get_index() - 1))
+	overlay.add_child(left_arrow)
+	
+	var right_arrow := Button.new()
+	right_arrow.name = &"RightArrow"
+	right_arrow.text = ">"
+	right_arrow.add_theme_font_size_override("font_size", 40)
+	right_arrow.set_anchors_and_offsets_preset.call_deferred(Control.PRESET_BOTTOM_RIGHT)
+	right_arrow.pressed.connect(func(): get_parent().move_child(self, get_index() + 1))
+	overlay.add_child(right_arrow)
+	
+	var delete := Button.new()
+	delete.name = &"Delete"
+	delete.text = "Remove"
+	delete.add_theme_font_size_override("font_size", 20)
+	delete.set_anchors_and_offsets_preset.call_deferred(Control.PRESET_CENTER_BOTTOM)
+	delete.pressed.connect(queue_free)
+	overlay.add_child(delete)
+	
+	tree_entered.connect(func(): get_parent().child_order_changed.connect(update_arrows))
+	
 	main_display = main_display
 
 
-class TimelineStart extends TimelineObject:
-	
+func update_arrows() -> void:
+	var idx := get_index()
+	if get_parent() == null:
+		return
+	$O/LeftArrow.disabled = idx < 2
+	$O/RightArrow.disabled = idx >= get_parent().get_child_count() - 2
+
+
+class TimelineRoomObject extends TimelineObject:
 	var room_id: String:
 		set(v):
 			room_id = v
@@ -64,9 +102,86 @@ class TimelineStart extends TimelineObject:
 		option.item_selected.connect(func(idx: int): room_id = option.get_item_text(idx))
 		option.add_theme_font_size_override("font_size", 12)
 		option.name = &"Room"
+		option.search_bar_enabled = true
 		$V.add_child(option)
 		$V.move_child(option, 1)
 		
-		main_display = "Start in:"
 		room_id = room
+
+
+class TimelineStart extends TimelineRoomObject:
+	
+	
+	func _init(room: String = Globals.STARTING_LOC_LIST[0]):
+		super(room)
+		
+		$O/LeftArrow.hide()
+		$O/RightArrow.hide()
+		$O/Delete.hide()
+		
+		main_display = "Start In:"
 		icon = preload("res://Sprites/map-icons/MAP_CHECKPOINT.png")
+
+
+class TimelineMove extends TimelineRoomObject:
+	
+	
+	func _init(room: String = Globals.STARTING_LOC_LIST[0]):
+		super(room)
+		
+		main_display = "Move To:"
+
+
+class TimelineAcquire extends TimelineObject:
+	
+	
+	var location: LocationPanel:
+		get():
+			if location == null:
+				location = Globals.main.get_location_panel(serialized_location)
+			return location
+	
+	var serialized_location: String:
+		set(v):
+			if serialized_location != v:
+				serialized_location = v
+				location = null
+	
+	
+	func _init(target_loc: String = "") -> void:
+		super()
+		
+		var option := OptionButton.new()
+		for loc: LocationPanel in Globals.main.get_node("TabContainer/LocationRequirements/VBoxContainer").get_children():
+			var serial := loc.serialize()
+			option.add_item(serial.replace(": ", ": \n"))
+			if serial == target_loc:
+				option.select(option.item_count - 1)
+		option.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		option.item_selected.connect(func(idx: int): serialized_location = option.get_item_text(idx).replace(": \n", ": "))
+		option.add_theme_font_size_override("font_size", 12)
+		option.name = &"Loc"
+		option.search_bar_enabled = true
+		$V.add_child(option)
+		$V.move_child(option, 1)
+		
+		serialized_location = target_loc
+		main_display = "Pick Up:"
+
+
+class TimelineCheckpoint extends TimelineRoomObject:
+	
+	
+	func _init(room: String = Globals.STARTING_LOC_LIST[0]):
+		super(room)
+		
+		main_display = "Checkpoint At:"
+
+
+class TimelineQuitout extends TimelineObject:
+	
+	
+	func _init() -> void:
+		super()
+		
+		main_display = "Quit Out"

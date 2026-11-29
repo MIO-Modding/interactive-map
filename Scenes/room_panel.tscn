@@ -18,6 +18,14 @@ text = "Open"
 layout_mode = 2
 text = "Show Route"
 
+[node name="Timeline" type="Button" parent="HBoxContainer" unique_id=1423178658]
+layout_mode = 2
+text = "Add to Timeline"
+
+[node name="TimelineC" type="Button" parent="HBoxContainer" unique_id=69713719]
+layout_mode = 2
+text = "Add to Timeline (checkpoint)"
+
 [node name="Region" type="Label" parent="HBoxContainer" unique_id=638413075]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
@@ -52,3 +60,5 @@ layout_mode = 2
 
 [connection signal="pressed" from="HBoxContainer/Link" to="." method="_on_link_pressed"]
 [connection signal="pressed" from="HBoxContainer/Path" to="." method="highlight_path"]
+[connection signal="pressed" from="HBoxContainer/Timeline" to="." method="_on_timeline_pressed"]
+[connection signal="pressed" from="HBoxContainer/TimelineC" to="." method="_on_timeline_c_pressed"]

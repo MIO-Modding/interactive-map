@@ -98,15 +98,46 @@ func get_connected_markdown() -> String:
 func highlight_path() -> void:
 	if room_id.is_empty():
 		return
+	var timer := get_tree().create_timer(5)
+	highlight_route(Globals.main.starting_room, room_id, Color.HOT_PINK, timer.timeout)
+
+
+static func highlight_route(from: String, to: String, color := Color.HOT_PINK, end := Signal(), defer := false):
+	var defer_list: Array[TransitionPanel]
+	
 	var path_string: String
 	var path: Array[String]
-	var timer := get_tree().create_timer(5)
-	path.assign(Array(Globals.main.astar_web.get_id_path(Globals.main.room_order.find(Globals.main.starting_room), Globals.main.room_order.find(room_id))).map(func(e): return Globals.main.room_order[e]))
+	path.assign(Array(Globals.main.astar_web.get_id_path(Globals.main.room_order.find(from), Globals.main.room_order.find(to))).map(func(e): return Globals.main.room_order[e]))
 	path_string = "->".join(path)
 	for i: TransitionPanel in Globals.main.get_node("TabContainer/TransitionRequirements/VBoxContainer").get_children():
 		if (i.from + "->" + i.to) in path_string or (i.to + "->" + i.from) in path_string:
-			i.transition_line.highlight(Color.HOT_PINK, timer)
+			if defer:
+				defer_list.append(i)
+			else:
+				i.transition_line.highlight(color, end)
+	
+	await Globals.get_tree().process_frame
+	
+	if defer:
+		for i in defer_list:
+			i.transition_line.highlight(color, end)
 
 
 func _on_link_pressed() -> void:
 	Globals.main.get_node("TabContainer/Info").add_page(Globals.main.get_room_panel($HBoxContainer/ID.text))
+
+
+func _on_timeline_pressed() -> void:
+	var timeline: Timeline = Globals.main.get_node("TabContainer/Timelines").active_timeline
+	if timeline == null:
+		return
+	
+	timeline.add_object(TimelineObject.TimelineMove.new(room_id))
+
+
+func _on_timeline_c_pressed() -> void:
+	var timeline: Timeline = Globals.main.get_node("TabContainer/Timelines").active_timeline
+	if timeline == null:
+		return
+	
+	timeline.add_object(TimelineObject.TimelineCheckpoint.new(room_id))

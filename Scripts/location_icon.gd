@@ -34,4 +34,3 @@ var icon_style: String:
 		elif v == "Full Color":
 			$icon_image.modulate = Color.BLACK
 			$inner_background.modulate.a = 0
-			

@@ -9,8 +9,14 @@
 [ext_resource type="Script" uid="uid://blhmfcrwuh8kj" path="res://Scripts/vector_2i_box.gd" id="5_kry3j"]
 [ext_resource type="Script" uid="uid://cccbr4ew5h430" path="res://Scripts/info_manager.gd" id="6_6bp64"]
 [ext_resource type="Script" uid="uid://dwe8brs2p3rup" path="res://Scripts/info_page.gd" id="6_21xkr"]
+[ext_resource type="Texture2D" uid="uid://c6ief2mjgnaon" path="res://Sprites/ui/left_skip.svg" id="8_3pmx8"]
 [ext_resource type="Script" uid="uid://d2x5pifx5kcex" path="res://Scripts/saves.gd" id="8_344ge"]
+[ext_resource type="Script" uid="uid://codcq1hik7bep" path="res://Scripts/timeline_playback.gd" id="8_cbgmd"]
+[ext_resource type="Texture2D" uid="uid://thfuthaffmmj" path="res://Sprites/ui/left_arrow.svg" id="9_u50mg"]
+[ext_resource type="Texture2D" uid="uid://dqxbne6myll8a" path="res://Sprites/ui/right_arrow.svg" id="10_cbgmd"]
 [ext_resource type="Script" uid="uid://c281t12mtvbdb" path="res://Scripts/rando_manager.gd" id="10_hptm8"]
+[ext_resource type="Texture2D" uid="uid://b1r8q16ql6kqt" path="res://Sprites/ui/play.svg" id="10_u50mg"]
+[ext_resource type="Texture2D" uid="uid://cy13div2wyyqy" path="res://Sprites/ui/right_skip.svg" id="11_1w6v2"]
 [ext_resource type="Script" uid="uid://b6dcedlxkrppa" path="res://Scripts/settings.gd" id="11_d1ilt"]
 [ext_resource type="PackedScene" uid="uid://dhc3cuykooc3f" path="res://Scenes/options.tscn" id="12_fevyy"]
 [ext_resource type="Script" uid="uid://ccfams21gd6ni" path="res://Scripts/bingo.gd" id="14_jkdf5"]
@@ -51,7 +57,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-current_tab = 15
+current_tab = 6
 drag_to_rearrange_enabled = true
 
 [node name="RoomRequirements" type="ScrollContainer" parent="TabContainer" unique_id=829962176]
@@ -491,7 +497,6 @@ layout_mode = 2
 text = "Close"
 
 [node name="Map" type="Control" parent="TabContainer" unique_id=9687787]
-visible = false
 layout_mode = 2
 script = ExtResource("3_jjvhh")
 metadata/_tab_index = 6
@@ -508,7 +513,7 @@ metadata/_edit_lock_ = true
 [node name="SubViewport" type="SubViewport" parent="TabContainer/Map/SubViewportContainer" unique_id=1386038727]
 handle_input_locally = false
 size = Vector2i(1152, 617)
-render_target_update_mode = 0
+render_target_update_mode = 4
 
 [node name="Node2D" parent="TabContainer/Map/SubViewportContainer/SubViewport" unique_id=82726750 instance=ExtResource("3_8gbba")]
 
@@ -537,63 +542,66 @@ offset_right = 229.0
 offset_bottom = 516.0
 horizontal_scroll_mode = 0
 
-[node name="Foldable" type="FoldableContainer" parent="TabContainer/Map/MapSettings" unique_id=1632666162]
+[node name="H" type="HBoxContainer" parent="TabContainer/Map/MapSettings" unique_id=124109535]
+layout_mode = 2
+
+[node name="Foldable" type="FoldableContainer" parent="TabContainer/Map/MapSettings/H" unique_id=1632666162]
 layout_mode = 2
 title = "Settings"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Map/MapSettings/Foldable" unique_id=612524763]
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Map/MapSettings/H/Foldable" unique_id=612524763]
 layout_mode = 2
 
-[node name="DoubleChecker" type="CheckButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer" unique_id=866439109]
+[node name="DoubleChecker" type="CheckButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=866439109]
 layout_mode = 2
 focus_mode = 1
 text = "Double Click
 Checks Locations"
 
-[node name="RoomPoints" type="CheckButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer" unique_id=1981569208]
+[node name="RoomPoints" type="CheckButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=1981569208]
 layout_mode = 2
 focus_mode = 1
 button_pressed = true
 text = "Room Points"
 
-[node name="Transitions" type="CheckButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer" unique_id=1123281438]
+[node name="Transitions" type="CheckButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=1123281438]
 layout_mode = 2
 focus_mode = 1
 button_pressed = true
 text = "Transitions"
 
-[node name="Locations" type="CheckButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer" unique_id=1020033018]
+[node name="Locations" type="CheckButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=1020033018]
 layout_mode = 2
 focus_mode = 1
 button_pressed = true
 text = "Locations"
 
-[node name="MapIcons" type="CheckButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer" unique_id=941201915]
+[node name="MapIcons" type="CheckButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=941201915]
 layout_mode = 2
 text = "Map Icons"
 
-[node name="Mazes" type="FoldableContainer" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer" unique_id=1824082555]
+[node name="Mazes" type="FoldableContainer" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=1824082555]
 layout_mode = 2
 folded = true
 title = "Tubes"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Mazes" unique_id=1080820948]
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Mazes" unique_id=1080820948]
 visible = false
 layout_mode = 2
 
-[node name="TubesBack" type="CheckButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Mazes/VBoxContainer" unique_id=436123073]
+[node name="TubesBack" type="CheckButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Mazes/VBoxContainer" unique_id=436123073]
 layout_mode = 2
 text = "Background Tubes"
 
-[node name="TubesFront" type="CheckButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Mazes/VBoxContainer" unique_id=1019691310]
+[node name="TubesFront" type="CheckButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Mazes/VBoxContainer" unique_id=1019691310]
 layout_mode = 2
 text = "Regular Tubes"
 
-[node name="Label" type="Label" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer" unique_id=1245158274]
+[node name="Label" type="Label" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=1245158274]
 layout_mode = 2
 text = "Map Type:"
 
-[node name="MapImageType" type="OptionButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer" unique_id=1335651842]
+[node name="MapImageType" type="OptionButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=1335651842]
 layout_mode = 2
 focus_mode = 1
 selected = 1
@@ -607,7 +615,7 @@ popup/item_2/id = 2
 popup/item_3/text = "Collision"
 popup/item_3/id = 3
 
-[node name="Rotation" type="OptionButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer" unique_id=1365527500]
+[node name="Rotation" type="OptionButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=1365527500]
 layout_mode = 2
 focus_mode = 1
 selected = 0
@@ -619,11 +627,11 @@ popup/item_1/id = 1
 popup/item_2/text = "Rotation: 240"
 popup/item_2/id = 2
 
-[node name="Label2" type="Label" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer" unique_id=1285139126]
+[node name="Label2" type="Label" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=1285139126]
 layout_mode = 2
 text = "Icon Style:"
 
-[node name="IconStyle" type="OptionButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer" unique_id=1872916685]
+[node name="IconStyle" type="OptionButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=1872916685]
 layout_mode = 2
 selected = 0
 item_count = 2
@@ -632,16 +640,16 @@ popup/item_0/id = 0
 popup/item_1/text = "Full Color"
 popup/item_1/id = 1
 
-[node name="Filters" type="FoldableContainer" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer" unique_id=1891767696]
+[node name="Filters" type="FoldableContainer" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=1891767696]
 layout_mode = 2
 folded = true
 title = "Filter by"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters" unique_id=953395244]
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters" unique_id=953395244]
 visible = false
 layout_mode = 2
 
-[node name="AreaFilter" type="OptionButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer" unique_id=447845020]
+[node name="AreaFilter" type="OptionButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer" unique_id=447845020]
 layout_mode = 2
 focus_mode = 1
 selected = 0
@@ -650,16 +658,16 @@ item_count = 1
 popup/item_0/text = "Area..."
 popup/item_0/id = 0
 
-[node name="PositionContainer" type="FoldableContainer" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer" unique_id=2015373869]
+[node name="PositionContainer" type="FoldableContainer" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer" unique_id=2015373869]
 layout_mode = 2
 folded = true
 title = "Position"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer" unique_id=1413058284]
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer" unique_id=1413058284]
 visible = false
 layout_mode = 2
 
-[node name="ShapeOption" type="OptionButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer/VBoxContainer" unique_id=1405346067]
+[node name="ShapeOption" type="OptionButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer/VBoxContainer" unique_id=1405346067]
 layout_mode = 2
 focus_mode = 1
 selected = 0
@@ -669,22 +677,22 @@ popup/item_0/id = 0
 popup/item_1/text = "Circle"
 popup/item_1/id = 1
 
-[node name="Circle" type="VBoxContainer" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer/VBoxContainer" unique_id=35035665]
+[node name="Circle" type="VBoxContainer" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer/VBoxContainer" unique_id=35035665]
 visible = false
 layout_mode = 2
 
-[node name="CircleRadius" type="SpinBox" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer/VBoxContainer/Circle" unique_id=1632852592]
+[node name="CircleRadius" type="SpinBox" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer/VBoxContainer/Circle" unique_id=1632852592]
 layout_mode = 2
 max_value = 1000.0
 prefix = "Radius:"
 
-[node name="CirclePosition" type="HBoxContainer" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer/VBoxContainer/Circle" unique_id=1501840246]
+[node name="CirclePosition" type="HBoxContainer" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer/VBoxContainer/Circle" unique_id=1501840246]
 layout_mode = 2
 script = ExtResource("5_kry3j")
 text = "Center:"
 metadata/_custom_type_script = "uid://blhmfcrwuh8kj"
 
-[node name="TypeFilter" type="OptionButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer" unique_id=1187889595]
+[node name="TypeFilter" type="OptionButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer" unique_id=1187889595]
 layout_mode = 2
 focus_mode = 1
 selected = 0
@@ -692,7 +700,7 @@ item_count = 1
 popup/item_0/text = "Location Type..."
 popup/item_0/id = 0
 
-[node name="LogicFilter" type="OptionButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer" unique_id=47395043]
+[node name="LogicFilter" type="OptionButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer" unique_id=47395043]
 layout_mode = 2
 focus_mode = 1
 selected = 0
@@ -706,7 +714,7 @@ popup/item_2/id = 2
 popup/item_3/text = "Advanced Skips"
 popup/item_3/id = 3
 
-[node name="CheckedFilter" type="OptionButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer" unique_id=769730396]
+[node name="CheckedFilter" type="OptionButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer" unique_id=769730396]
 layout_mode = 2
 focus_mode = 1
 selected = 0
@@ -718,7 +726,7 @@ popup/item_1/id = 1
 popup/item_2/text = "Not Found Locs"
 popup/item_2/id = 2
 
-[node name="ScoutableFilter" type="OptionButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer" unique_id=887430335]
+[node name="ScoutableFilter" type="OptionButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer" unique_id=887430335]
 layout_mode = 2
 selected = 0
 item_count = 3
@@ -729,7 +737,7 @@ popup/item_1/id = 1
 popup/item_2/text = "Cannot Scout"
 popup/item_2/id = 2
 
-[node name="HintedFilter" type="OptionButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer" unique_id=542068504]
+[node name="HintedFilter" type="OptionButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer" unique_id=542068504]
 layout_mode = 2
 selected = 0
 item_count = 3
@@ -740,7 +748,7 @@ popup/item_1/id = 1
 popup/item_2/text = "No"
 popup/item_2/id = 2
 
-[node name="GoalOption" type="OptionButton" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer" unique_id=1195380631]
+[node name="GoalOption" type="OptionButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=1195380631]
 layout_mode = 2
 focus_mode = 1
 selected = 0
@@ -750,11 +758,78 @@ popup/item_0/id = 0
 popup/item_1/text = "Shii Defeated"
 popup/item_1/id = 1
 
-[node name="GoModeLabel" type="Label" parent="TabContainer/Map/MapSettings/Foldable/VBoxContainer" unique_id=1230226265]
+[node name="GoModeLabel" type="Label" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=1230226265]
 layout_mode = 2
 text = "NO GO MODE"
 label_settings = SubResource("LabelSettings_1dvcg")
 horizontal_alignment = 1
+
+[node name="TimelinePlayback" type="FoldableContainer" parent="TabContainer/Map/MapSettings/H" unique_id=317100346]
+layout_mode = 2
+title = "Timeline"
+script = ExtResource("8_cbgmd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Map/MapSettings/H/TimelinePlayback" unique_id=1152926159]
+layout_mode = 2
+
+[node name="ActiveTop" type="Label" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=1028007415]
+layout_mode = 2
+text = "Active Timeline:"
+
+[node name="Active" type="Label" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=648600060]
+layout_mode = 2
+text = "None"
+
+[node name="PlaybackBox" type="HBoxContainer" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=994317284]
+layout_mode = 2
+
+[node name="SkipBack" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox" unique_id=1108415392]
+layout_mode = 2
+icon = ExtResource("8_3pmx8")
+
+[node name="Back" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox" unique_id=462294491]
+layout_mode = 2
+icon = ExtResource("9_u50mg")
+
+[node name="Play" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox" unique_id=811964206]
+layout_mode = 2
+icon = ExtResource("10_u50mg")
+
+[node name="Foreward" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox" unique_id=1820194769]
+layout_mode = 2
+icon = ExtResource("10_cbgmd")
+
+[node name="SkipForeward" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox" unique_id=1165690501]
+layout_mode = 2
+icon = ExtResource("11_1w6v2")
+
+[node name="Progress" type="SpinBox" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=755347138]
+layout_mode = 2
+min_value = 1.0
+value = 1.0
+prefix = "Current:"
+
+[node name="Label" type="Label" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=778421808]
+layout_mode = 2
+text = "Speed:"
+
+[node name="HSlider" type="HSlider" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=322457999]
+layout_mode = 2
+min_value = 0.5
+max_value = 8.5
+step = 0.5
+value = 1.0
+tick_count = 4
+
+[node name="Disable" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=1877549498]
+layout_mode = 2
+text = "Disable"
+
+[node name="Quitout" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=974321785]
+layout_mode = 2
+text = "Add Quitout"
+
+[node name="Timer" type="Timer" parent="TabContainer/Map/MapSettings/H/TimelinePlayback" unique_id=442833866]
 
 [node name="ZoomBox" type="VBoxContainer" parent="TabContainer/Map" unique_id=1852590896]
 layout_mode = 1
@@ -1647,6 +1722,7 @@ page_name = "Archipelago Map Setup"
 metadata/_custom_type_script = "uid://brxeotmrauqde"
 
 [node name="Timelines" type="Control" parent="TabContainer" unique_id=811456081]
+visible = false
 layout_mode = 2
 script = ExtResource("18_pdsj5")
 metadata/_tab_index = 15
@@ -1814,26 +1890,34 @@ text = "Confirm"
 [connection signal="toggled" from="TabContainer/PlayerState/ControlPanel/ScrollContainer/VBoxContainer/ProgressiveHarvester" to="." method="_on_progressive_harvester_toggled"]
 [connection signal="pressed" from="TabContainer/PlayerState/ItemsPanel/VBoxContainer/GridView" to="TabContainer/PlayerState/ItemsPanel" method="_on_grid_view_pressed"]
 [connection signal="pressed" from="TabContainer/PlayerState/BigItemsPanel/VBoxContainer/Close" to="TabContainer/PlayerState/ItemsPanel" method="_on_close_pressed"]
-[connection signal="toggled" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/DoubleChecker" to="." method="_on_double_checker_toggled"]
-[connection signal="toggled" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/RoomPoints" to="TabContainer/Map" method="_on_room_points_toggled"]
-[connection signal="toggled" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Transitions" to="TabContainer/Map" method="_on_transitions_toggled"]
-[connection signal="toggled" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Locations" to="TabContainer/Map" method="_on_locations_toggled"]
-[connection signal="toggled" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/MapIcons" to="TabContainer/Map" method="_on_map_icons_toggled"]
-[connection signal="toggled" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Mazes/VBoxContainer/TubesBack" to="TabContainer/Map" method="_on_tubes_back_toggled"]
-[connection signal="toggled" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Mazes/VBoxContainer/TubesFront" to="TabContainer/Map" method="_on_tubes_front_toggled"]
-[connection signal="item_selected" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/MapImageType" to="TabContainer/Map" method="_on_map_image_type_item_selected"]
-[connection signal="item_selected" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Rotation" to="TabContainer/Map" method="_on_rotation_item_selected"]
-[connection signal="item_selected" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/IconStyle" to="TabContainer/Map" method="_on_icon_style_item_selected"]
-[connection signal="item_selected" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer/AreaFilter" to="TabContainer/Map" method="_on_area_filter_item_selected"]
-[connection signal="item_selected" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer/VBoxContainer/ShapeOption" to="TabContainer/Map" method="_on_shape_option_item_selected"]
-[connection signal="value_changed" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer/VBoxContainer/Circle/CircleRadius" to="TabContainer/Map" method="_on_circle_radius_value_changed"]
-[connection signal="value_changed" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer/VBoxContainer/Circle/CirclePosition" to="TabContainer/Map" method="_on_circle_position_value_changed"]
-[connection signal="item_selected" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer/TypeFilter" to="TabContainer/Map" method="_on_type_filter_item_selected"]
-[connection signal="item_selected" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer/LogicFilter" to="TabContainer/Map" method="_on_logic_filter_item_selected"]
-[connection signal="item_selected" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer/CheckedFilter" to="TabContainer/Map" method="_on_checked_filter_item_selected"]
-[connection signal="item_selected" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer/ScoutableFilter" to="TabContainer/Map" method="_on_scoutable_filter_item_selected"]
-[connection signal="item_selected" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/Filters/VBoxContainer/HintedFilter" to="TabContainer/Map" method="_on_hinted_filter_item_selected"]
-[connection signal="item_selected" from="TabContainer/Map/MapSettings/Foldable/VBoxContainer/GoalOption" to="." method="_on_goal_option_item_selected"]
+[connection signal="toggled" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/DoubleChecker" to="." method="_on_double_checker_toggled"]
+[connection signal="toggled" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/RoomPoints" to="TabContainer/Map" method="_on_room_points_toggled"]
+[connection signal="toggled" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Transitions" to="TabContainer/Map" method="_on_transitions_toggled"]
+[connection signal="toggled" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Locations" to="TabContainer/Map" method="_on_locations_toggled"]
+[connection signal="toggled" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/MapIcons" to="TabContainer/Map" method="_on_map_icons_toggled"]
+[connection signal="toggled" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Mazes/VBoxContainer/TubesBack" to="TabContainer/Map" method="_on_tubes_back_toggled"]
+[connection signal="toggled" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Mazes/VBoxContainer/TubesFront" to="TabContainer/Map" method="_on_tubes_front_toggled"]
+[connection signal="item_selected" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/MapImageType" to="TabContainer/Map" method="_on_map_image_type_item_selected"]
+[connection signal="item_selected" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Rotation" to="TabContainer/Map" method="_on_rotation_item_selected"]
+[connection signal="item_selected" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/IconStyle" to="TabContainer/Map" method="_on_icon_style_item_selected"]
+[connection signal="item_selected" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/AreaFilter" to="TabContainer/Map" method="_on_area_filter_item_selected"]
+[connection signal="item_selected" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer/VBoxContainer/ShapeOption" to="TabContainer/Map" method="_on_shape_option_item_selected"]
+[connection signal="value_changed" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer/VBoxContainer/Circle/CircleRadius" to="TabContainer/Map" method="_on_circle_radius_value_changed"]
+[connection signal="value_changed" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/PositionContainer/VBoxContainer/Circle/CirclePosition" to="TabContainer/Map" method="_on_circle_position_value_changed"]
+[connection signal="item_selected" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/TypeFilter" to="TabContainer/Map" method="_on_type_filter_item_selected"]
+[connection signal="item_selected" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/LogicFilter" to="TabContainer/Map" method="_on_logic_filter_item_selected"]
+[connection signal="item_selected" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/CheckedFilter" to="TabContainer/Map" method="_on_checked_filter_item_selected"]
+[connection signal="item_selected" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/ScoutableFilter" to="TabContainer/Map" method="_on_scoutable_filter_item_selected"]
+[connection signal="item_selected" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/HintedFilter" to="TabContainer/Map" method="_on_hinted_filter_item_selected"]
+[connection signal="item_selected" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/GoalOption" to="." method="_on_goal_option_item_selected"]
+[connection signal="pressed" from="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox/SkipBack" to="TabContainer/Map/MapSettings/H/TimelinePlayback" method="go_to_start"]
+[connection signal="pressed" from="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox/Back" to="TabContainer/Map/MapSettings/H/TimelinePlayback" method="retreat_one"]
+[connection signal="pressed" from="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox/Play" to="TabContainer/Map/MapSettings/H/TimelinePlayback" method="toggle_play"]
+[connection signal="pressed" from="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox/Foreward" to="TabContainer/Map/MapSettings/H/TimelinePlayback" method="advance_one"]
+[connection signal="pressed" from="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox/SkipForeward" to="TabContainer/Map/MapSettings/H/TimelinePlayback" method="go_to_end"]
+[connection signal="drag_ended" from="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/HSlider" to="TabContainer/Map/MapSettings/H/TimelinePlayback" method="_on_h_slider_drag_ended"]
+[connection signal="pressed" from="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/Disable" to="TabContainer/Map/MapSettings/H/TimelinePlayback" method="_on_disable_pressed"]
+[connection signal="pressed" from="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/Quitout" to="TabContainer/Map/MapSettings/H/TimelinePlayback" method="_on_quitout_pressed"]
 [connection signal="pressed" from="TabContainer/Map/ZoomBox/+" to="TabContainer/Map" method="_on_plus_pressed"]
 [connection signal="pressed" from="TabContainer/Map/ZoomBox/R" to="TabContainer/Map" method="_on_reset_pressed"]
 [connection signal="pressed" from="TabContainer/Map/ZoomBox/-" to="TabContainer/Map" method="_on_minus_pressed"]

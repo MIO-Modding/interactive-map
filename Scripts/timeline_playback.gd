@@ -1,0 +1,145 @@
+class_name TimelinePlayback extends FoldableContainer
+
+
+signal updated
+
+
+var playing: bool = false:
+	set(v):
+		playing = v
+		if v:
+			$Timer.start()
+		else:
+			$Timer.stop()
+		$VBoxContainer/PlaybackBox/Play.icon = preload("res://Sprites/ui/pause.svg") if v else preload("res://Sprites/ui/play.svg")
+
+@onready var manager: TimelineManager = $"../../../../Timelines"
+
+
+func _ready() -> void:
+	manager.active_changed.connect(setup)
+	$Timer.timeout.connect(advance_one)
+	$VBoxContainer/Progress.value_changed.connect(func(_f): updated.emit())
+	updated.connect(update)
+	setup(manager.active_timeline, null)
+
+
+func setup(line: Timeline, old_line: Timeline) -> void:
+	if old_line != null:
+		if old_line.object_added.is_connected(update_max_value):
+			old_line.object_added.disconnect(update_max_value)
+		deliver_items($VBoxContainer/Progress.max_value, 0, old_line)
+	
+	$VBoxContainer/Progress.value = 1
+	$VBoxContainer/Progress.max_value = 1
+	playing = false
+	
+	if line != null:
+		$VBoxContainer/Active.text = line.timeline_name
+		update_max_value(null, line)
+		line.object_added.connect(update_max_value)
+	else:
+		$VBoxContainer/Active.text = "None"
+
+
+func update() -> void:
+	if manager.active_timeline == null:
+		return
+	
+	var previous_obj: TimelineObject = manager.active_timeline.get_object(roundi($VBoxContainer/Progress.value) - 1)
+	var current_obj: TimelineObject = manager.active_timeline.get_object(roundi($VBoxContainer/Progress.value))
+	
+	var from: String = get_room(previous_obj, true)
+	var to_room: String = get_room(current_obj)
+	if from.is_empty() or to_room.is_empty():
+		return
+	var to_loc: String
+	if current_obj is TimelineObject.TimelineAcquire:
+		to_loc = current_obj.serialized_location
+	
+	RoomPanel.highlight_route(from, to_room, Color.CORNFLOWER_BLUE, updated, true)
+	await get_tree().process_frame
+	if not to_loc.is_empty():
+		var line: LocationLine = Globals.main.get_location_panel(to_loc).point_node.get_meta("line")
+		if line != null:
+			line.highlight(Color.CORNFLOWER_BLUE, updated)
+
+
+func deliver_items(from: int, to: int, line := manager.active_timeline):
+	if from < 0 or to < 0:
+		return
+	var remove: bool = to < from
+	
+	var queued_refresh: bool = false
+	var list: Array[TimelineObject] = line.get_objects().slice(min(to, from), max(to, from))
+	for obj: TimelineObject in list:
+		if obj is TimelineObject.TimelineAcquire:
+			queued_refresh = true
+			if remove:
+				obj.location.checked = false
+				Globals.main.player_state.prog_items.erase(obj.location.vanilla_item)
+			else:
+				obj.location.checked = true
+				Globals.main.player_state.prog_items.append(obj.location.vanilla_item)
+	if queued_refresh:
+		Globals.main.update_itempool.emit()
+
+
+func get_room(obj: TimelineObject, want_past := false) -> String:
+	if obj is TimelineObject.TimelineRoomObject:
+		return obj.room_id
+	elif obj is TimelineObject.TimelineQuitout:
+		if want_past:
+			var all := manager.active_timeline.get_objects()
+			var sublist: Array[TimelineObject] = all.slice(0, all.find(obj))
+			sublist.reverse()
+			for i: TimelineObject in sublist:
+				if i is TimelineObject.TimelineCheckpoint:
+					return i.room_id
+	elif obj is TimelineObject.TimelineAcquire:
+		return obj.serialized_location.get_slice(":", 0)
+	return ""
+
+
+func update_max_value(_from_obj: TimelineObject = null, timeline: Timeline = manager.active_timeline) -> void:
+	$VBoxContainer/Progress.max_value = timeline.get_objects().size()
+
+
+func go_to_start() -> void:
+	deliver_items($VBoxContainer/Progress.value, 0)
+	$VBoxContainer/Progress.value = 0
+
+
+func retreat_one() -> void:
+	deliver_items($VBoxContainer/Progress.value, $VBoxContainer/Progress.value - 1)
+	$VBoxContainer/Progress.value -= 1
+
+
+func toggle_play() -> void:
+	playing = not playing
+
+
+func advance_one() -> void:
+	deliver_items($VBoxContainer/Progress.value, $VBoxContainer/Progress.value + 1)
+	$VBoxContainer/Progress.value += 1
+	if $VBoxContainer/Progress.value >= $VBoxContainer/Progress.max_value:
+		playing = false
+	update()
+
+
+func go_to_end() -> void:
+	deliver_items(0, $VBoxContainer/Progress.max_value)
+	$VBoxContainer/Progress.value = $VBoxContainer/Progress.max_value
+
+
+func _on_h_slider_drag_ended(value_changed: bool) -> void:
+	if value_changed:
+		$Timer.wait_time = 1 / $VBoxContainer/HSlider.value
+
+
+func _on_disable_pressed() -> void:
+	manager.active_timeline = null
+
+
+func _on_quitout_pressed() -> void:
+	manager.active_timeline.add_object(TimelineObject.TimelineQuitout.new())

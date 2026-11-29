@@ -210,3 +210,11 @@ func _on_link_pressed() -> void:
 
 func _on_scout_pressed() -> void:
 	Archipelago.conn.scout(Globals.get_location_id(Globals.main.get_location_panel(serialize())), 2, hint_popup)
+
+
+func _on_timeline_pressed() -> void:
+	var timeline: Timeline = Globals.main.get_node("TabContainer/Timelines").active_timeline
+	if timeline == null:
+		return
+	
+	timeline.add_object(TimelineObject.TimelineAcquire.new(serialize()))
