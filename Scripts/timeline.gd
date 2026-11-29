@@ -49,6 +49,14 @@ func _init(t_name: String = "", start: String = Globals.STARTING_LOC_LIST[0], ad
 	save_button.pressed.connect(save)
 	heading_box.add_child(save_button)
 	
+	if OS.has_feature("web"):
+		var download_button := Button.new()
+		download_button.name = &"Download"
+		download_button.text = "Download"
+		download_button.add_theme_font_size_override("font_size", 20)
+		download_button.pressed.connect(download)
+		heading_box.add_child(download_button)
+	
 	var saved_indicator := Label.new()
 	saved_indicator.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	saved_indicator.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -148,6 +156,15 @@ func get_object(idx: int) -> TimelineObject:
 
 func save() -> void:
 	save_timeline(self)
+
+
+func download() -> void:
+	if OS.has_feature("web"):
+		save()
+		var stringified: String
+		var file := FileAccess.open(TIMELINES_PATH + timeline_name + ".dat", FileAccess.READ)
+		stringified = file.get_as_text()
+		JavaScriptBridge.download_buffer(stringified.to_utf8_buffer(), timeline_name + ".dat")
 
 
 static func save_timeline(line: Timeline) -> void:

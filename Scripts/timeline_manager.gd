@@ -45,3 +45,8 @@ func get_timelines() -> Array[Timeline]:
 
 func new_timeline() -> void:
 	add_timeline(Timeline.new(get_new_timeline_name()))
+
+
+func _on_file_loc_pressed() -> void:
+	if not OS.has_feature("web"):
+		OS.shell_open(ProjectSettings.globalize_path(Timeline.TIMELINES_PATH))
