@@ -57,12 +57,13 @@ func update() -> void:
 	if current_obj is TimelineObject.TimelineAcquire:
 		to_loc = current_obj.serialized_location
 	
-	RoomPanel.highlight_route(from, to_room, Color.CORNFLOWER_BLUE, updated, true)
-	await get_tree().process_frame
-	if not to_loc.is_empty():
-		var line: LocationLine = Globals.main.get_location_panel(to_loc).point_node.get_meta("line")
-		if line != null:
-			line.highlight(Color.CORNFLOWER_BLUE, updated)
+	if not current_obj is TimelineObject.TimelineTeleport:
+		RoomPanel.highlight_route(from, to_room, Color.CORNFLOWER_BLUE, updated, true)
+		await get_tree().process_frame
+		if not to_loc.is_empty():
+			var line: LocationLine = Globals.main.get_location_panel(to_loc).point_node.get_meta("line")
+			if line != null:
+				line.highlight(Color.CORNFLOWER_BLUE, updated)
 
 
 func deliver_items(from: int, to: int, line := manager.active_timeline):

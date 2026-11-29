@@ -97,6 +97,13 @@ func _init(t_name: String = "", start: String = Globals.STARTING_LOC_LIST[0], ad
 	checkpoint_adder.pressed.connect(func(): add_object(TimelineObject.TimelineCheckpoint.new()))
 	adder.add_child(checkpoint_adder)
 	
+	var teleport_adder := Button.new()
+	teleport_adder.name = &"TeleportAdder"
+	teleport_adder.text = "Teleport To..."
+	teleport_adder.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	teleport_adder.pressed.connect(func(): add_object(TimelineObject.TimelineTeleport.new()))
+	adder.add_child(teleport_adder)
+	
 	var quitout_adder := Button.new()
 	quitout_adder.name = &"QuitoutAdder"
 	quitout_adder.text = "Quitout"
@@ -160,6 +167,8 @@ static func save_timeline(line: Timeline) -> void:
 			file.store_line("save  >| " + obj.room_id)
 		elif obj is TimelineObject.TimelineQuitout:
 			file.store_line("quit  >| :)")
+		elif obj is TimelineObject.TimelineTeleport:
+			file.store_line("warp  >| " + obj.room_id)
 	
 	file.close()
 
@@ -188,6 +197,8 @@ static func load_timeline(t_name: String) -> Timeline:
 				result.add_object(TimelineObject.TimelineCheckpoint.new(sections[1]))
 			"quit ":
 				result.add_object(TimelineObject.TimelineQuitout.new())
+			"warp ":
+				result.add_object(TimelineObject.TimelineTeleport.new(sections[1]))
 	
 	return result
 

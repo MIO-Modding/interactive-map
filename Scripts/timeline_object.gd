@@ -185,3 +185,12 @@ class TimelineQuitout extends TimelineObject:
 		super()
 		
 		main_display = "Quit Out"
+
+
+class TimelineTeleport extends TimelineRoomObject:
+	
+	
+	func _init(room: String = Globals.STARTING_LOC_LIST[0]):
+		super(room)
+		
+		main_display = "Teleport To:"
