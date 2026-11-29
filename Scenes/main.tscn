@@ -58,7 +58,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-current_tab = 15
+current_tab = 6
 drag_to_rearrange_enabled = true
 
 [node name="RoomRequirements" type="ScrollContainer" parent="TabContainer" unique_id=829962176]
@@ -498,7 +498,6 @@ layout_mode = 2
 text = "Close"
 
 [node name="Map" type="Control" parent="TabContainer" unique_id=9687787]
-visible = false
 layout_mode = 2
 script = ExtResource("3_jjvhh")
 metadata/_tab_index = 6
@@ -515,7 +514,7 @@ metadata/_edit_lock_ = true
 [node name="SubViewport" type="SubViewport" parent="TabContainer/Map/SubViewportContainer" unique_id=1386038727]
 handle_input_locally = false
 size = Vector2i(1152, 617)
-render_target_update_mode = 0
+render_target_update_mode = 4
 
 [node name="Node2D" parent="TabContainer/Map/SubViewportContainer/SubViewport" unique_id=82726750 instance=ExtResource("3_8gbba")]
 
@@ -539,9 +538,13 @@ mouse_filter = 2
 layout_mode = 2
 
 [node name="MapSettings" type="ScrollContainer" parent="TabContainer/Map" unique_id=332947454]
-layout_mode = 0
-offset_right = 229.0
-offset_bottom = 516.0
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 346.0
+offset_bottom = -101.0
+grow_vertical = 2
+mouse_filter = 2
 horizontal_scroll_mode = 0
 
 [node name="H" type="HBoxContainer" parent="TabContainer/Map/MapSettings" unique_id=124109535]
@@ -1724,6 +1727,7 @@ page_name = "Archipelago Map Setup"
 metadata/_custom_type_script = "uid://brxeotmrauqde"
 
 [node name="Timelines" type="Control" parent="TabContainer" unique_id=811456081]
+visible = false
 layout_mode = 2
 script = ExtResource("18_pdsj5")
 metadata/_tab_index = 15
