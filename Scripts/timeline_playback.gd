@@ -46,8 +46,8 @@ func update() -> void:
 	if manager.active_timeline == null:
 		return
 	
-	var previous_obj: TimelineObject = manager.active_timeline.get_object(roundi($VBoxContainer/Progress.value) - 1)
-	var current_obj: TimelineObject = manager.active_timeline.get_object(roundi($VBoxContainer/Progress.value))
+	var previous_obj: TimelineObject = get_current_object(-1)
+	var current_obj: TimelineObject = get_current_object()
 	
 	var from: String = get_room(previous_obj, true)
 	var to_room: String = get_room(current_obj)
@@ -64,6 +64,10 @@ func update() -> void:
 			var line: LocationLine = Globals.main.get_location_panel(to_loc).point_node.get_meta("line")
 			if line != null:
 				line.highlight(Color.CORNFLOWER_BLUE, updated)
+
+
+func get_current_object(deviation: int = 0) -> TimelineObject:
+	return manager.active_timeline.get_object(roundi($VBoxContainer/Progress.value) + deviation)
 
 
 func deliver_items(from: int, to: int, line := manager.active_timeline):
