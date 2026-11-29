@@ -10,4 +10,4 @@ func _init() -> void:
 
 func open() -> void:
 	var info: InfoManager = Globals.main.get_node("TabContainer/Info")
-	info.add_page_node_and_select(InfoManager.make_new_page_from_file(file.get_file().get_basename()))
+	info.add_page_node_and_select(InfoManager.make_new_page_from_file(file.get_file().get_basename().capitalize()))
