@@ -76,6 +76,28 @@ func update_arrows() -> void:
 	$O/RightArrow.disabled = idx >= get_parent().get_child_count() - 2
 
 
+static func from_entry(entry: String) -> TimelineObject:
+	return TimelineObject.new.callv(get_entry_values(entry))
+
+
+static func get_entry_values(_entry: String) -> Array[String]:
+	return []
+
+
+func save_entry() -> String:
+	return assemble_entry(save_header(), "")
+
+
+static func save_header() -> String:
+	return ""
+
+
+static func assemble_entry(header: String, value: String) -> String:
+	while header.length() < 5:
+		header += " "
+	return header + " >| " + value
+
+
 class TimelineRoomObject extends TimelineObject:
 	var room_id: String:
 		set(v):
@@ -107,6 +129,18 @@ class TimelineRoomObject extends TimelineObject:
 		$V.move_child(option, 1)
 		
 		room_id = room
+	
+	
+	static func from_entry(entry: String) -> TimelineRoomObject:
+		return TimelineRoomObject.new.callv(get_entry_values(entry))
+	
+	
+	static func get_entry_values(entry: String) -> Array[String]:
+		return [entry.get_slice(" ##", 0)]
+	
+	
+	func save_entry() -> String:
+		return assemble_entry(save_header(), room_id)
 
 
 class TimelineStart extends TimelineRoomObject:
@@ -121,6 +155,14 @@ class TimelineStart extends TimelineRoomObject:
 		
 		main_display = "Start In:"
 		icon = preload("res://Sprites/map-icons/MAP_CHECKPOINT.png")
+	
+	
+	static func from_entry(entry: String) -> TimelineStart:
+		return TimelineStart.new.callv(get_entry_values(entry))
+	
+	
+	static func save_header() -> String:
+		return "start"
 
 
 class TimelineMove extends TimelineRoomObject:
@@ -130,6 +172,14 @@ class TimelineMove extends TimelineRoomObject:
 		super(room)
 		
 		main_display = "Move To:"
+	
+	
+	static func from_entry(entry: String) -> TimelineMove:
+		return TimelineMove.new.callv(get_entry_values(entry))
+	
+	
+	static func save_header() -> String:
+		return "go to"
 
 
 class TimelineAcquire extends TimelineObject:
@@ -167,6 +217,22 @@ class TimelineAcquire extends TimelineObject:
 		
 		serialized_location = target_loc
 		main_display = "Pick Up:"
+	
+	
+	static func from_entry(entry: String) -> TimelineAcquire:
+		return TimelineAcquire.new.callv(get_entry_values(entry))
+	
+	
+	static func get_entry_values(entry: String) -> Array[String]:
+		return [entry.get_slice(" {", 0)]
+	
+	
+	func save_entry() -> String:
+		return assemble_entry(save_header(), serialized_location + " {%s}" % location.vanilla_item)
+	
+	
+	static func save_header() -> String:
+		return "get"
 
 
 class TimelineCheckpoint extends TimelineRoomObject:
@@ -176,6 +242,14 @@ class TimelineCheckpoint extends TimelineRoomObject:
 		super(room)
 		
 		main_display = "Checkpoint At:"
+	
+	
+	static func from_entry(entry: String) -> TimelineCheckpoint:
+		return TimelineCheckpoint.new.callv(get_entry_values(entry))
+	
+	
+	static func save_header() -> String:
+		return "save"
 
 
 class TimelineQuitout extends TimelineObject:
@@ -185,6 +259,18 @@ class TimelineQuitout extends TimelineObject:
 		super()
 		
 		main_display = "Quit Out"
+	
+	
+	static func from_entry(entry: String) -> TimelineQuitout:
+		return TimelineQuitout.new.callv(get_entry_values(entry))
+	
+	
+	func save_entry() -> String:
+		return assemble_entry(save_header(), ":)")
+	
+	
+	static func save_header() -> String:
+		return "quit"
 
 
 class TimelineTeleport extends TimelineRoomObject:
@@ -194,3 +280,11 @@ class TimelineTeleport extends TimelineRoomObject:
 		super(room)
 		
 		main_display = "Teleport To:"
+	
+	
+	static func from_entry(entry: String) -> TimelineTeleport:
+		return TimelineTeleport.new.callv(get_entry_values(entry))
+	
+	
+	static func save_header() -> String:
+		return "warp"

@@ -174,18 +174,19 @@ static func save_timeline(line: Timeline) -> void:
 	var full_path: String = TIMELINES_PATH + line.timeline_name + ".dat"
 	var file := FileAccess.open(full_path, FileAccess.WRITE)
 	for obj: TimelineObject in line.get_objects():
-		if obj is TimelineObject.TimelineStart:
-			file.store_line("start >| " + obj.room_id)
-		elif obj is TimelineObject.TimelineAcquire:
-			file.store_line("get   >| " + obj.serialized_location)
-		elif obj is TimelineObject.TimelineMove:
-			file.store_line("go to >| " + obj.room_id)
-		elif obj is TimelineObject.TimelineCheckpoint:
-			file.store_line("save  >| " + obj.room_id)
-		elif obj is TimelineObject.TimelineQuitout:
-			file.store_line("quit  >| :)")
-		elif obj is TimelineObject.TimelineTeleport:
-			file.store_line("warp  >| " + obj.room_id)
+		file.store_line(obj.save_entry())
+		#if obj is TimelineObject.TimelineStart:
+			#file.store_line("start >| " + obj.room_id)
+		#elif obj is TimelineObject.TimelineAcquire:
+			#file.store_line("get   >| " + obj.serialized_location)
+		#elif obj is TimelineObject.TimelineMove:
+			#file.store_line("go to >| " + obj.room_id)
+		#elif obj is TimelineObject.TimelineCheckpoint:
+			#file.store_line("save  >| " + obj.room_id)
+		#elif obj is TimelineObject.TimelineQuitout:
+			#file.store_line("quit  >| :)")
+		#elif obj is TimelineObject.TimelineTeleport:
+			#file.store_line("warp  >| " + obj.room_id)
 	
 	file.close()
 
@@ -205,17 +206,17 @@ static func load_timeline(t_name: String) -> Timeline:
 		sections.assign(Array(part.split(" >| ")))
 		match sections[0]:
 			"start":
-				result.add_object(TimelineObject.TimelineStart.new(sections[1]))
+				result.add_object(TimelineObject.TimelineStart.from_entry(sections[1]))
 			"get  ":
-				result.add_object(TimelineObject.TimelineAcquire.new(sections[1]))
+				result.add_object(TimelineObject.TimelineAcquire.from_entry(sections[1]))
 			"go to":
-				result.add_object(TimelineObject.TimelineMove.new(sections[1]))
+				result.add_object(TimelineObject.TimelineMove.from_entry(sections[1]))
 			"save ":
-				result.add_object(TimelineObject.TimelineCheckpoint.new(sections[1]))
+				result.add_object(TimelineObject.TimelineCheckpoint.from_entry(sections[1]))
 			"quit ":
-				result.add_object(TimelineObject.TimelineQuitout.new())
+				result.add_object(TimelineObject.TimelineQuitout.from_entry(sections[1]))
 			"warp ":
-				result.add_object(TimelineObject.TimelineTeleport.new(sections[1]))
+				result.add_object(TimelineObject.TimelineTeleport.from_entry(sections[1]))
 	
 	return result
 
