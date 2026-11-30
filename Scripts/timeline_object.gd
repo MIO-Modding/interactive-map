@@ -98,6 +98,10 @@ static func assemble_entry(header: String, value: String) -> String:
 	return header + " >| " + value
 
 
+func get_description() -> String:
+	return ""
+
+
 class TimelineNoteObject extends TimelineObject:
 	var notes: String:
 		set(v):
@@ -134,6 +138,10 @@ class TimelineNoteObject extends TimelineObject:
 	
 	static func save_header() -> String:
 		return "note"
+	
+	
+	func get_description() -> String:
+		return "Note \\/"
 
 
 class TimelineRoomObject extends TimelineObject:
@@ -179,6 +187,10 @@ class TimelineRoomObject extends TimelineObject:
 	
 	func save_entry() -> String:
 		return assemble_entry(save_header(), room_id)
+	
+	
+	func get_description() -> String:
+		return main_display + " " + room_id
 
 
 class TimelineStart extends TimelineRoomObject:
@@ -271,6 +283,10 @@ class TimelineAcquire extends TimelineObject:
 	
 	static func save_header() -> String:
 		return "get"
+	
+	
+	func get_description() -> String:
+		return main_display + " " + serialized_location
 
 
 class TimelineCheckpoint extends TimelineRoomObject:
@@ -309,6 +325,10 @@ class TimelineQuitout extends TimelineObject:
 	
 	static func save_header() -> String:
 		return "quit"
+	
+	
+	func get_description() -> String:
+		return main_display
 
 
 class TimelineTeleport extends TimelineRoomObject:
