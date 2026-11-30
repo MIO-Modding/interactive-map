@@ -119,6 +119,13 @@ func _init(t_name: String = "", start: String = Globals.STARTING_LOC_LIST[0], ad
 	quitout_adder.pressed.connect(func(): add_object(TimelineObject.TimelineQuitout.new()))
 	adder.add_child(quitout_adder)
 	
+	var notes_adder := Button.new()
+	notes_adder.name = &"NotesAdder"
+	notes_adder.text = "Note..."
+	notes_adder.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	notes_adder.pressed.connect(func(): add_object(TimelineObject.TimelineNoteObject.new()))
+	adder.add_child(notes_adder)
+	
 	if add_start:
 		add_object(TimelineObject.TimelineStart.new(start))
 	
@@ -143,14 +150,23 @@ func get_objects() -> Array[TimelineObject]:
 	return result
 
 
-func get_object(idx: int) -> TimelineObject:
+func get_object(idx: int, skip_notes := false) -> TimelineObject:
 	if idx < 0:
 		return null
+	
+	var last_non_notes: TimelineObject = null
 	for i in $V/S/H.get_children():
 		if i is TimelineObject:
+			if not i is TimelineObject.TimelineNoteObject:
+				last_non_notes = i
+			
 			idx -= 1
 			if idx == 0:
-				return i
+				if skip_notes and i is TimelineObject.TimelineNoteObject:
+					print(last_non_notes)
+					return last_non_notes
+				else:
+					return i
 	return null
 
 
@@ -175,18 +191,6 @@ static func save_timeline(line: Timeline) -> void:
 	var file := FileAccess.open(full_path, FileAccess.WRITE)
 	for obj: TimelineObject in line.get_objects():
 		file.store_line(obj.save_entry())
-		#if obj is TimelineObject.TimelineStart:
-			#file.store_line("start >| " + obj.room_id)
-		#elif obj is TimelineObject.TimelineAcquire:
-			#file.store_line("get   >| " + obj.serialized_location)
-		#elif obj is TimelineObject.TimelineMove:
-			#file.store_line("go to >| " + obj.room_id)
-		#elif obj is TimelineObject.TimelineCheckpoint:
-			#file.store_line("save  >| " + obj.room_id)
-		#elif obj is TimelineObject.TimelineQuitout:
-			#file.store_line("quit  >| :)")
-		#elif obj is TimelineObject.TimelineTeleport:
-			#file.store_line("warp  >| " + obj.room_id)
 	
 	file.close()
 
@@ -205,6 +209,8 @@ static func load_timeline(t_name: String) -> Timeline:
 		var sections: Array[String]
 		sections.assign(Array(part.split(" >| ")))
 		match sections[0]:
+			"note ":
+				result.add_object(TimelineObject.TimelineNoteObject.from_entry(sections[1]))
 			"start":
 				result.add_object(TimelineObject.TimelineStart.from_entry(sections[1]))
 			"get  ":

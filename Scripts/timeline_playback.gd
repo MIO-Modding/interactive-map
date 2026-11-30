@@ -32,6 +32,7 @@ func setup(line: Timeline, old_line: Timeline) -> void:
 	
 	$VBoxContainer/Progress.value = 1
 	$VBoxContainer/Progress.max_value = 1
+	$VBoxContainer/Notes.text = ""
 	playing = false
 	
 	if line != null:
@@ -46,8 +47,11 @@ func update() -> void:
 	if manager.active_timeline == null:
 		return
 	
-	var previous_obj: TimelineObject = get_current_object(-1)
+	var previous_obj: TimelineObject = get_current_object(-1, true)
 	var current_obj: TimelineObject = get_current_object()
+	
+	if current_obj is TimelineObject.TimelineNoteObject:
+		$VBoxContainer/Notes.text = current_obj.notes
 	
 	var from: String = get_room(previous_obj, true)
 	var to_room: String = get_room(current_obj)
@@ -66,8 +70,8 @@ func update() -> void:
 				line.highlight(Color.CORNFLOWER_BLUE, updated)
 
 
-func get_current_object(deviation: int = 0) -> TimelineObject:
-	return manager.active_timeline.get_object(roundi($VBoxContainer/Progress.value) + deviation)
+func get_current_object(deviation: int = 0, skip_notes := false) -> TimelineObject:
+	return manager.active_timeline.get_object(roundi($VBoxContainer/Progress.value) + deviation, skip_notes)
 
 
 func deliver_items(from: int, to: int, line := manager.active_timeline):
@@ -113,6 +117,7 @@ func update_max_value(_from_obj: TimelineObject = null, timeline: Timeline = man
 func go_to_start() -> void:
 	deliver_items($VBoxContainer/Progress.value, 0)
 	$VBoxContainer/Progress.value = 0
+	$VBoxContainer/Notes.text = ""
 
 
 func retreat_one() -> void:
@@ -125,11 +130,22 @@ func toggle_play() -> void:
 
 
 func advance_one() -> void:
-	deliver_items($VBoxContainer/Progress.value, $VBoxContainer/Progress.value + 1)
-	$VBoxContainer/Progress.value += 1
+	var advance := get_advance_amount()
+	deliver_items($VBoxContainer/Progress.value, $VBoxContainer/Progress.value + advance)
+	$VBoxContainer/Progress.value += advance
 	if $VBoxContainer/Progress.value >= $VBoxContainer/Progress.max_value:
 		playing = false
 	update()
+
+
+func get_advance_amount() -> int:
+	var result: int = 1
+	if $VBoxContainer/SkipNotes.button_pressed:
+		while get_current_object(result) is TimelineObject.TimelineNoteObject:
+			if result + $VBoxContainer/Progress.value >= $VBoxContainer/Progress.max_value:
+				return result
+			result += 1
+	return result
 
 
 func go_to_end() -> void:

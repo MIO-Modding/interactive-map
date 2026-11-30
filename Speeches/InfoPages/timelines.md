@@ -33,6 +33,9 @@ The way to add this from the map tab is just a button in the box for room inform
 This is a timeline object used when a quitout should occur. Quitouts make mio move to the last checkpoint.
 The way to add this from the map tab is a button in the timeline playback section.
 
+### Notes (Note)
+This is a timeline object used for note taking.
+
 After that, click save to store the data (you can also use download when using the web version)
 
 

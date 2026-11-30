@@ -790,22 +790,27 @@ layout_mode = 2
 
 [node name="SkipBack" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox" unique_id=1108415392]
 layout_mode = 2
+size_flags_horizontal = 3
 icon = ExtResource("8_3pmx8")
 
 [node name="Back" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox" unique_id=462294491]
 layout_mode = 2
+size_flags_horizontal = 3
 icon = ExtResource("9_u50mg")
 
 [node name="Play" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox" unique_id=811964206]
 layout_mode = 2
+size_flags_horizontal = 3
 icon = ExtResource("10_u50mg")
 
 [node name="Foreward" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox" unique_id=1820194769]
 layout_mode = 2
+size_flags_horizontal = 3
 icon = ExtResource("10_cbgmd")
 
 [node name="SkipForeward" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox" unique_id=1165690501]
 layout_mode = 2
+size_flags_horizontal = 3
 icon = ExtResource("11_1w6v2")
 
 [node name="Progress" type="SpinBox" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=755347138]
@@ -813,6 +818,11 @@ layout_mode = 2
 min_value = 1.0
 value = 1.0
 prefix = "Current:"
+
+[node name="SkipNotes" type="CheckButton" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=1804151839]
+visible = false
+layout_mode = 2
+text = "Skip Notes"
 
 [node name="Label" type="Label" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=778421808]
 layout_mode = 2
@@ -833,6 +843,13 @@ text = "Disable"
 [node name="Quitout" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=974321785]
 layout_mode = 2
 text = "Add Quitout"
+
+[node name="NotesHeader" type="Label" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=500054582]
+layout_mode = 2
+text = "Notes:"
+
+[node name="Notes" type="Label" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=1091081444]
+layout_mode = 2
 
 [node name="Timer" type="Timer" parent="TabContainer/Map/MapSettings/H/TimelinePlayback" unique_id=442833866]
 

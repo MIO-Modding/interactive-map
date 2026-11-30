@@ -98,6 +98,44 @@ static func assemble_entry(header: String, value: String) -> String:
 	return header + " >| " + value
 
 
+class TimelineNoteObject extends TimelineObject:
+	var notes: String:
+		set(v):
+			notes = v
+			if $V/Notes.text != v:
+				$V/Notes.text = v
+	
+	
+	func _init(notes_value: String = "") -> void:
+		super()
+		
+		var line_edit := LineEdit.new()
+		line_edit.text_changed.connect(func(e: String): notes = e)
+		line_edit.add_theme_font_size_override("font_size", 12)
+		line_edit.name = &"Notes"
+		$V.add_child(line_edit)
+		$V.move_child(line_edit, 1)
+		
+		notes = notes_value
+		main_display = "Notes:"
+	
+	
+	static func from_entry(entry: String) -> TimelineNoteObject:
+		return TimelineNoteObject.new.callv(get_entry_values(entry))
+	
+	
+	static func get_entry_values(entry: String) -> Array[String]:
+		return [entry]
+	
+	
+	func save_entry() -> String:
+		return assemble_entry(save_header(), notes)
+	
+	
+	static func save_header() -> String:
+		return "note"
+
+
 class TimelineRoomObject extends TimelineObject:
 	var room_id: String:
 		set(v):
@@ -136,7 +174,7 @@ class TimelineRoomObject extends TimelineObject:
 	
 	
 	static func get_entry_values(entry: String) -> Array[String]:
-		return [entry.get_slice(" ##", 0)]
+		return [entry]
 	
 	
 	func save_entry() -> String:

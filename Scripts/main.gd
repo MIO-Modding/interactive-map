@@ -233,6 +233,8 @@ var non_node_preferences: Dictionary[String, Variant] = {
 	"MAP_SETTINGS>MAZE_TUBES_BACK": $TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Mazes/VBoxContainer/TubesBack,
 	"MAP_SETTINGS>MAZE_TUBES_FRONT": $TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Mazes/VBoxContainer/TubesFront,
 	
+	"TIMELINE_PLAYBACK>SKIP_NOTES": $TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/SkipNotes,
+	
 	"FILTERS>AREA_FILTER": $TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/AreaFilter,
 	"FILTERS>TYPE_FILTER": $TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/TypeFilter,
 	"FILTERS>LOGIC_FILTER": $TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/LogicFilter,
