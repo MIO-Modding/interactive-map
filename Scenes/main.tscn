@@ -792,26 +792,31 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 icon = ExtResource("8_3pmx8")
+icon_alignment = 1
 
 [node name="Back" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox" unique_id=462294491]
 layout_mode = 2
 size_flags_horizontal = 3
 icon = ExtResource("9_u50mg")
+icon_alignment = 1
 
 [node name="Play" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox" unique_id=811964206]
 layout_mode = 2
 size_flags_horizontal = 3
 icon = ExtResource("10_u50mg")
+icon_alignment = 1
 
 [node name="Foreward" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox" unique_id=1820194769]
 layout_mode = 2
 size_flags_horizontal = 3
 icon = ExtResource("10_cbgmd")
+icon_alignment = 1
 
 [node name="SkipForeward" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/PlaybackBox" unique_id=1165690501]
 layout_mode = 2
 size_flags_horizontal = 3
 icon = ExtResource("11_1w6v2")
+icon_alignment = 1
 
 [node name="Progress" type="SpinBox" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=755347138]
 layout_mode = 2
@@ -843,6 +848,12 @@ text = "Disable"
 [node name="Quitout" type="Button" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=974321785]
 layout_mode = 2
 text = "Add Quitout"
+
+[node name="Description" type="Label" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=719119157]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "None Selected"
+autowrap_mode = 3
 
 [node name="NotesHeader" type="Label" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=500054582]
 layout_mode = 2

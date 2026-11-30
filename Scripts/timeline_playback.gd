@@ -33,6 +33,7 @@ func setup(line: Timeline, old_line: Timeline) -> void:
 	$VBoxContainer/Progress.value = 1
 	$VBoxContainer/Progress.max_value = 1
 	$VBoxContainer/Notes.text = ""
+	$VBoxContainer/Description.text = "None Selected"
 	playing = false
 	
 	if line != null:
@@ -52,6 +53,7 @@ func update() -> void:
 	
 	if current_obj is TimelineObject.TimelineNoteObject:
 		$VBoxContainer/Notes.text = current_obj.notes
+	$VBoxContainer/Description.text = current_obj.save_entry()
 	
 	var from: String = get_room(previous_obj, true)
 	var to_room: String = get_room(current_obj)
@@ -145,7 +147,6 @@ func toggle_play() -> void:
 func advance_one(advance_amount := -1) -> void:
 	if advance_amount == -1:
 		advance_amount = get_advance_amount()
-	print(advance_amount)
 	deliver_items($VBoxContainer/Progress.value, $VBoxContainer/Progress.value + advance_amount)
 	$VBoxContainer/Progress.value += advance_amount
 	if $VBoxContainer/Progress.value >= $VBoxContainer/Progress.max_value:
