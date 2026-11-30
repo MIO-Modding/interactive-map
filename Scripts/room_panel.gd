@@ -35,7 +35,7 @@ var coords: Vector2i:
 		coords = v
 		$HBoxContainer/Coords.text = str(v)
 
-var point_node: Polygon2D
+var point_node: RoomPoint
 
 var astar_id: int
 
@@ -144,3 +144,28 @@ func _on_timeline_c_pressed() -> void:
 
 func _on_timeline_w_pressed() -> void:
 	add_to_timeline(TimelineObject.TimelineTeleport.new(room_id))
+
+
+class RoomPoint extends Polygon2D:
+	
+	
+	var base_color: Color:
+		set(v):
+			base_color = v
+			override_color = override_color
+	var override_color := Color.TRANSPARENT:
+		set(v):
+			override_color = v
+			if v == Color.TRANSPARENT:
+				self_modulate = base_color
+			else:
+				self_modulate = override_color
+	
+	var id: String
+	
+	
+	func highlight(h_color := Color.HOT_PINK, end := Signal()) -> void:
+		override_color = h_color
+		if not end.is_null():
+			await end
+		override_color = Color.TRANSPARENT

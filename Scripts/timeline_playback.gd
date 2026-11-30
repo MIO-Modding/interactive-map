@@ -55,19 +55,21 @@ func update() -> void:
 	
 	var from: String = get_room(previous_obj, true)
 	var to_room: String = get_room(current_obj)
-	if from.is_empty() or to_room.is_empty():
-		return
-	var to_loc: String
-	if current_obj is TimelineObject.TimelineAcquire:
-		to_loc = current_obj.serialized_location
 	
-	if not current_obj is TimelineObject.TimelineTeleport:
-		RoomPanel.highlight_route(from, to_room, Color.CORNFLOWER_BLUE, updated, true)
-		await get_tree().process_frame
-		if not to_loc.is_empty():
-			var line: LocationLine = Globals.main.get_location_panel(to_loc).point_node.get_meta("line")
-			if line != null:
-				line.highlight(Color.CORNFLOWER_BLUE, updated)
+	if not (from.is_empty() or to_room.is_empty()):
+		var to_loc: String
+		if current_obj is TimelineObject.TimelineAcquire:
+			to_loc = current_obj.serialized_location
+		
+		if not current_obj is TimelineObject.TimelineTeleport:
+			RoomPanel.highlight_route(from, to_room, Color.CORNFLOWER_BLUE, updated, true)
+			await get_tree().process_frame
+			if not to_loc.is_empty():
+				var line: LocationLine = Globals.main.get_location_panel(to_loc).point_node.get_meta("line")
+				if line != null:
+					line.highlight(Color.CORNFLOWER_BLUE, updated)
+	
+	Globals.main.get_room_panel(get_room(current_obj, true)).point_node.highlight(Color.CORNFLOWER_BLUE + Color(0.2, 0.2, 0.2), updated)
 
 
 func get_current_object(deviation: int = 0, skip_notes := false) -> TimelineObject:

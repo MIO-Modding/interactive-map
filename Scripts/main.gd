@@ -1137,18 +1137,18 @@ func update_map() -> void:
 			all_regions.append(room.region_name)
 			$TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/AreaFilter.add_item(room.region_name)
 		
-		var point := Polygon2D.new()
+		var point := RoomPanel.RoomPoint.new()
 		point.polygon = [Vector2(1,0), Vector2(0,1), Vector2(-1,0), Vector2(0,-1)]
-		point.self_modulate = Color(0, 0, 0)
+		point.base_color = Color(0, 0, 0)
 		if highlight_reachable_rows:
 			if reachable_rooms.has(room.room_id):
-				point.self_modulate = TransitionPanel.LOGIC_LEVEL_COLORS["intended"]
+				point.base_color = TransitionPanel.LOGIC_LEVEL_COLORS["intended"]
 			elif simple_reachable_rooms.has(room.room_id):
-				point.self_modulate = TransitionPanel.LOGIC_LEVEL_COLORS["simple"]
+				point.base_color = TransitionPanel.LOGIC_LEVEL_COLORS["simple"]
 			elif advanced_reachable_rooms.has(room.room_id):
-				point.self_modulate = TransitionPanel.LOGIC_LEVEL_COLORS["advanced"]
+				point.base_color = TransitionPanel.LOGIC_LEVEL_COLORS["advanced"]
 		point.name = room.room_id
-		point.set_meta("id", room.room_id)
+		point.id = room.room_id
 		point.position = Vector2(get_rotated_position(room.coords)) / 5 * Vector2(1, -1)
 		room.point_node = point
 		$TabContainer/Map/SubViewportContainer/SubViewport/Node2D/Points.add_child(point)
@@ -1367,7 +1367,7 @@ func point_clicked(point: Node2D, double_click := false) -> void:
 		return
 	
 	for panel: RoomPanel in $TabContainer/Map/SubViewportContainer/SubViewport/Node2D/Panels.get_children():
-		if panel.room_id == point.get_meta("id", ""):
+		if panel.room_id == point.id:
 			var duplicate_panel = panel.duplicate()
 			duplicate_panel.show()
 			duplicate_panel.room_id = panel.room_id
