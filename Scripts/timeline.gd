@@ -163,7 +163,6 @@ func get_object(idx: int, skip_notes := false) -> TimelineObject:
 			idx -= 1
 			if idx == 0:
 				if skip_notes and i is TimelineObject.TimelineNoteObject:
-					print(last_non_notes)
 					return last_non_notes
 				else:
 					return i
