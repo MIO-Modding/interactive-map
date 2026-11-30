@@ -68,14 +68,16 @@ func _init(t_name: String = "", start: String = Globals.STARTING_LOC_LIST[0], ad
 	
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size.y = 200
+	scroll.custom_minimum_size.y = 230
 	scroll.name = &"S"
 	v_box.add_child(scroll)
 	
 	var h_box := HBoxContainer.new()
 	h_box.name = &"H"
 	h_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	h_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	#h_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	h_box.custom_minimum_size.y = 200
+	h_box.custom_maximum_size.y = 200
 	scroll.add_child(h_box)
 	
 	var adder := VBoxContainer.new()
