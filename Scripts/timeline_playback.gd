@@ -48,7 +48,7 @@ func update() -> void:
 	if manager.active_timeline == null:
 		return
 	
-	var previous_obj: TimelineObject = get_current_object(-1, true)
+	var previous_obj: TimelineObject = get_current_object(-1)
 	var current_obj: TimelineObject = get_current_object()
 	
 	if current_obj is TimelineObject.TimelineNoteObject:
@@ -63,13 +63,15 @@ func update() -> void:
 		if current_obj is TimelineObject.TimelineAcquire:
 			to_loc = current_obj.serialized_location
 		
-		if not current_obj is TimelineObject.TimelineTeleport:
+		if RoomPanel.are_rooms_connected(from, to_room) and not (current_obj is TimelineObject.TimelineTeleport or current_obj is TimelineObject.TimelineQuitout):
 			RoomPanel.highlight_route(from, to_room, Color.CORNFLOWER_BLUE, updated, true)
-			await get_tree().process_frame
-			if not to_loc.is_empty():
-				var line: LocationLine = Globals.main.get_location_panel(to_loc).point_node.get_meta("line")
-				if line != null:
-					line.highlight(Color.CORNFLOWER_BLUE, updated)
+		else:
+			RoomPanel.highlight_warp(from, to_room, Color.CORNFLOWER_BLUE, updated)
+		await get_tree().process_frame
+		if not to_loc.is_empty():
+			var line: LocationLine = Globals.main.get_location_panel(to_loc).point_node.get_meta("line")
+			if line != null:
+				line.highlight(Color.CORNFLOWER_BLUE, updated)
 	
 	var point_current_room := get_room(current_obj, true)
 	if not point_current_room.is_empty():
@@ -100,7 +102,7 @@ func deliver_items(from: int, to: int, line := manager.active_timeline):
 		Globals.main.update_itempool.emit()
 
 
-func get_room(obj: TimelineObject, want_past := false) -> String:
+func get_room(obj: TimelineObject, want_past := true) -> String:
 	if obj is TimelineObject.TimelineRoomObject:
 		return obj.room_id
 	elif obj is TimelineObject.TimelineQuitout:

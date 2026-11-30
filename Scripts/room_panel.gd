@@ -123,6 +123,18 @@ static func highlight_route(from: String, to: String, color := Color.HOT_PINK, e
 			i.transition_line.highlight(color, end)
 
 
+static func highlight_warp(from: String, to: String, color := Color.HOT_PINK, end := Signal()):
+	var line := WarpLine.new(Globals.main.get_room_panel(from), Globals.main.get_room_panel(to))
+	Globals.main.get_node("TabContainer/Map").map_node.get_node("WarpLines").add_child(line)
+	line.highlight(color, end)
+	await end
+	line.queue_free()
+
+
+static func are_rooms_connected(from: String, to: String) -> bool:
+	return not Globals.main.astar_web.get_point_path(Globals.main.room_order.find(from), Globals.main.room_order.find(to)).is_empty()
+
+
 func add_to_timeline(obj: TimelineObject) -> void:
 	Globals.main.get_node("TabContainer/Map/MapSettings/H/TimelinePlayback").insert_new_object(obj)
 
