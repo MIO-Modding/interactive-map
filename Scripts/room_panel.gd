@@ -124,14 +124,11 @@ static func highlight_route(from: String, to: String, color := Color.HOT_PINK, e
 
 
 func add_to_timeline(obj: TimelineObject) -> void:
-	var timeline: Timeline = Globals.main.get_node("TabContainer/Timelines").active_timeline
-	if timeline == null:
-		return
-	timeline.add_object(obj)
+	Globals.main.get_node("TabContainer/Map/MapSettings/H/TimelinePlayback").insert_new_object(obj)
 
 
 func _on_link_pressed() -> void:
-	Globals.main.get_node("TabContainer/Info").add_page(Globals.main.get_room_panel($HBoxContainer/ID.text), Globals.main.get_node("TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/Progress").value)
+	Globals.main.get_node("TabContainer/Info").add_page(Globals.main.get_room_panel($HBoxContainer/ID.text))
 
 
 func _on_timeline_pressed() -> void:

@@ -69,7 +69,9 @@ func update() -> void:
 				if line != null:
 					line.highlight(Color.CORNFLOWER_BLUE, updated)
 	
-	Globals.main.get_room_panel(get_room(current_obj, true)).point_node.highlight(Color.CORNFLOWER_BLUE + Color(0.2, 0.2, 0.2), updated)
+	var point_current_room := get_room(current_obj, true)
+	if not point_current_room.is_empty():
+		Globals.main.get_room_panel(point_current_room).point_node.highlight(Color.CORNFLOWER_BLUE + Color(0.2, 0.2, 0.2), updated)
 
 
 func get_current_object(deviation: int = 0, skip_notes := false) -> TimelineObject:
@@ -116,6 +118,15 @@ func update_max_value(_from_obj: TimelineObject = null, timeline: Timeline = man
 	$VBoxContainer/Progress.max_value = timeline.get_objects().size()
 
 
+func insert_new_object(obj: TimelineObject, jump_to_it := true) -> void:
+	if manager.active_timeline == null:
+		return
+	manager.active_timeline.add_object(obj, $VBoxContainer/Progress.value)
+	if jump_to_it:
+		await get_tree().process_frame
+		advance_one(1)
+
+
 func go_to_start() -> void:
 	deliver_items($VBoxContainer/Progress.value, 0)
 	$VBoxContainer/Progress.value = 0
@@ -131,13 +142,14 @@ func toggle_play() -> void:
 	playing = not playing
 
 
-func advance_one() -> void:
-	var advance := get_advance_amount()
-	deliver_items($VBoxContainer/Progress.value, $VBoxContainer/Progress.value + advance)
-	$VBoxContainer/Progress.value += advance
+func advance_one(advance_amount := -1) -> void:
+	if advance_amount == -1:
+		advance_amount = get_advance_amount()
+	print(advance_amount)
+	deliver_items($VBoxContainer/Progress.value, $VBoxContainer/Progress.value + advance_amount)
+	$VBoxContainer/Progress.value += advance_amount
 	if $VBoxContainer/Progress.value >= $VBoxContainer/Progress.max_value:
 		playing = false
-	update()
 
 
 func get_advance_amount() -> int:

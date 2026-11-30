@@ -178,6 +178,10 @@ func hint_popup(item: NetworkItem) -> void:
 	Globals.trigger_popup(full_text, Color.MEDIUM_PURPLE)
 
 
+func add_to_timeline(obj: TimelineObject) -> void:
+	Globals.main.get_node("TabContainer/Map/MapSettings/H/TimelinePlayback").insert_new_object(obj)
+
+
 func _on_checked_toggled(toggled_on: bool) -> void:
 	if serialize() == ": ":
 		return
@@ -213,8 +217,4 @@ func _on_scout_pressed() -> void:
 
 
 func _on_timeline_pressed() -> void:
-	var timeline: Timeline = Globals.main.get_node("TabContainer/Timelines").active_timeline
-	if timeline == null:
-		return
-	
-	timeline.add_object(TimelineObject.TimelineAcquire.new(serialize()))
+	add_to_timeline(TimelineObject.TimelineAcquire.new(serialize()))
