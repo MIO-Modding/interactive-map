@@ -131,7 +131,7 @@ func add_to_timeline(obj: TimelineObject) -> void:
 
 
 func _on_link_pressed() -> void:
-	Globals.main.get_node("TabContainer/Info").add_page(Globals.main.get_room_panel($HBoxContainer/ID.text))
+	Globals.main.get_node("TabContainer/Info").add_page(Globals.main.get_room_panel($HBoxContainer/ID.text), Globals.main.get_node("TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer/Progress").value)
 
 
 func _on_timeline_pressed() -> void:

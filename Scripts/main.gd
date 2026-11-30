@@ -1363,7 +1363,7 @@ func point_clicked(point: Node2D, double_click := false) -> void:
 		$TabContainer/Map/ScrollContainer/PanelContainer/VBoxContainer.add_child(duplicate_panel)
 		return
 	
-	if not point.has_meta("id"):
+	if not point is RoomPanel.RoomPoint:
 		return
 	
 	for panel: RoomPanel in $TabContainer/Map/SubViewportContainer/SubViewport/Node2D/Panels.get_children():

@@ -89,11 +89,11 @@ func update_shape_visualization() -> void:
 func run_click(double := false) -> void:
 	var closest_point := find_closest_point()
 	if closest_point != null:
-		$/root/Main.point_clicked(closest_point, double)
+		Globals.main.point_clicked(closest_point, double)
 		return
 	var closest_line := find_closest_line()
 	if closest_line != null:
-		$/root/Main.line_clicked(closest_line)
+		Globals.main.line_clicked(closest_line)
 		return
 
 

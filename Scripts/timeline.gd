@@ -134,12 +134,12 @@ func _init(t_name: String = "", start: String = Globals.STARTING_LOC_LIST[0], ad
 	timeline_name = t_name
 
 
-func add_object(obj: TimelineObject) -> void:
+func add_object(obj: TimelineObject, insert_idx: int = -1) -> void:
 	if not is_inside_tree():
 		await tree_entered
 	
 	$V/S/H.add_child(obj)
-	$V/S/H.move_child(obj, $V/S/H.get_child_count() - 2)
+	$V/S/H.move_child(obj, ($V/S/H.get_child_count() - 1 + insert_idx) if insert_idx < 0 else insert_idx)
 	obj.update_arrows.call_deferred()
 	object_added.emit(obj)
 
