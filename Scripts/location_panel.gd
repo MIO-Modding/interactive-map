@@ -116,17 +116,17 @@ func _init() -> void:
 
 func update() -> void:
 	if Main.player_state.checked_locations.has(self):
-		modulate = Color(0.232, 0.566, 0.61)
+		modulate = Globals.main.color_mappings["checked"]
 		point_node.is_checked = true
 	elif $/root/Main.highlight_rows_in_logic:
 		point_node.is_checked = false
 		await get_tree().process_frame
 		if $/root/Main.reachable_locations.has(self):
-			modulate = TransitionPanel.LOGIC_LEVEL_COLORS["intended"]
+			modulate = Globals.main.color_mappings["intended"]
 		elif $/root/Main.simple_reachable_locations.has(self):
-			modulate = TransitionPanel.LOGIC_LEVEL_COLORS["simple"]
+			modulate = Globals.main.color_mappings["simple"]
 		elif $/root/Main.advanced_reachable_locations.has(self):
-			modulate = TransitionPanel.LOGIC_LEVEL_COLORS["advanced"]
+			modulate = Globals.main.color_mappings["advanced"]
 		else:
 			modulate = Color.WHITE
 	checked = Main.player_state.checked_locations.has(self)
@@ -175,7 +175,7 @@ func hint_popup(item: NetworkItem) -> void:
 	var full_text = "Archipelago Item: " + player_name + "'s " + item_name
 	if player_name == Archipelago.conn.get_player_name():
 		full_text = "Your " + item_name
-	Globals.trigger_popup(full_text, Color.MEDIUM_PURPLE)
+	Globals.trigger_popup(full_text, Globals.main.color_mappings["scout_popup"])
 
 
 func add_to_timeline(obj: TimelineObject) -> void:
@@ -193,7 +193,7 @@ func _on_checked_toggled(toggled_on: bool) -> void:
 		print(serialize())
 		var item: String = Main.player_state.rando_assignments[serialize()]
 		Main.player_state.rando_prog_items.append(item)
-		Globals.trigger_popup("Received item: %s" % item, Color.GREEN, false, true)
+		Globals.trigger_popup("Received item: %s" % item, Globals.main.color_mappings["default_popup"], false, true)
 	elif Globals.main.get_preference("CTRL_PANEL>CHECKED_EVENT_LOCATIONS_GIVE_ITEMS") or Globals.main.get_preference("CTRL_PANEL>CHECKED_REGULAR_LOCATIONS_GIVE_ITEMS"):
 		var setting: String = "CTRL_PANEL>CHECKED_%s_LOCATIONS_GIVE_ITEMS" % ("EVENT" if Globals.main.is_location_event(panel) else "REGULAR")
 		if Globals.main.get_preference(setting):
@@ -203,7 +203,7 @@ func _on_checked_toggled(toggled_on: bool) -> void:
 				Main.player_state.ap_prog_items.erase(panel.vanilla_item)
 			Globals.main.update_itempool.emit()
 	if point_node == null:
-		modulate = Color(0.232, 0.566, 0.61) if toggled_on else original_color
+		modulate = Globals.main.color_mappings["checked"] if toggled_on else original_color
 	Main.player_state.check_location_serialized(serialize(), not toggled_on)
 	Globals.main.get_node("TabContainer/Map").update_filter()
 

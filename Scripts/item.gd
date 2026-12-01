@@ -73,7 +73,7 @@ var limited := false:
 var highlighted := true:
 	set(v):
 		highlighted = v
-		modulate = Color.WHITE if v else Color(0.5, 0.5, 0.5)
+		modulate = Color.WHITE if v else Globals.main.color_mappings["unhighlighted"]
 
 
 func _ready() -> void:

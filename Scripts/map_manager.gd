@@ -96,14 +96,14 @@ func update_filter() -> void:
 				if not i.room_id in $/root/Main.reachable_rooms:
 					i.point_node.hide()
 			for i: TransitionLine in transition_lines:
-				if TransitionPanel.LOGIC_LEVEL_COLORS.values().has(i.transition_panel.modulate):
-					if TransitionPanel.LOGIC_LEVEL_COLORS.find_key(i.transition_panel.modulate) != "intended":
+				if Globals.main.color_mappings.values().has(i.transition_panel.modulate):
+					if Globals.main.color_mappings.find_key(i.transition_panel.modulate) != "intended":
 						i.hide()
 				else:
 					i.hide()
 			for i in location_points:
-				if TransitionPanel.LOGIC_LEVEL_COLORS.values().has(i.get_meta("panel").modulate):
-					if TransitionPanel.LOGIC_LEVEL_COLORS.find_key(i.get_meta("panel").modulate) != "intended":
+				if Globals.main.color_mappings.values().has(i.get_meta("panel").modulate):
+					if Globals.main.color_mappings.find_key(i.get_meta("panel").modulate) != "intended":
 						hide_location_point(i)
 				else:
 					hide_location_point(i)
@@ -112,14 +112,14 @@ func update_filter() -> void:
 				if not i.room_id in $/root/Main.simple_reachable_rooms:
 					i.point_node.hide()
 			for i: TransitionLine in transition_lines:
-				if TransitionPanel.LOGIC_LEVEL_COLORS.values().has(i.transition_panel.modulate):
-					if not TransitionPanel.LOGIC_LEVEL_COLORS.find_key(i.transition_panel.modulate) in ["intended", "simple"]:
+				if Globals.main.color_mappings.values().has(i.transition_panel.modulate):
+					if not Globals.main.color_mappings.find_key(i.transition_panel.modulate) in ["intended", "simple"]:
 						i.hide()
 				else:
 					i.hide()
 			for i in location_points:
-				if TransitionPanel.LOGIC_LEVEL_COLORS.values().has(i.get_meta("panel").modulate):
-					if TransitionPanel.LOGIC_LEVEL_COLORS.find_key(i.get_meta("panel").modulate) in ["intended", "simple"]:
+				if Globals.main.color_mappings.values().has(i.get_meta("panel").modulate):
+					if Globals.main.color_mappings.find_key(i.get_meta("panel").modulate) in ["intended", "simple"]:
 						hide_location_point(i)
 				else:
 					hide_location_point(i)
@@ -128,14 +128,14 @@ func update_filter() -> void:
 				if not i.room_id in $/root/Main.advanced_reachable_rooms:
 					i.point_node.hide()
 			for i: TransitionLine in transition_lines:
-				if TransitionPanel.LOGIC_LEVEL_COLORS.values().has(i.transition_panel.modulate):
-					if not TransitionPanel.LOGIC_LEVEL_COLORS.find_key(i.transition_panel.modulate) in ["intended", "simple", "advanced"]:
+				if Globals.main.color_mappings.values().has(i.transition_panel.modulate):
+					if not Globals.main.color_mappings.find_key(i.transition_panel.modulate) in ["intended", "simple", "advanced"]:
 						i.hide()
 				else:
 					i.hide()
 			for i in location_points:
-				if TransitionPanel.LOGIC_LEVEL_COLORS.values().has(i.get_meta("panel").modulate):
-					if TransitionPanel.LOGIC_LEVEL_COLORS.find_key(i.get_meta("panel").modulate) in ["intended", "simple", "advanced"]:
+				if Globals.main.color_mappings.values().has(i.get_meta("panel").modulate):
+					if Globals.main.color_mappings.find_key(i.get_meta("panel").modulate) in ["intended", "simple", "advanced"]:
 						hide_location_point(i)
 				else:
 					hide_location_point(i)

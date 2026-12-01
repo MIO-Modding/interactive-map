@@ -121,6 +121,41 @@ const MEL_LEVELS: Array[String] = [
 	"Mel Freed"
 ]
 
+const DEFAULT_COLOR_MAPPINGS: Dictionary[String, Color] = {
+	"none": Color.WHITE,
+	"intended": Color.GREEN,
+	"simple": Color.YELLOW,
+	"advanced": Color(1.0, 0.5, 0.0),
+	"impossible": Color.RED,
+	
+	"progression": Color("d4edbc"),
+	"useful": Color("ffe5a0"),
+	"filler": Color("e6cff2"),
+	"trap": Color("b10202"),
+	
+	"item": Color("bfe1f6"),
+	"event": Color("ffc8aa"),
+	
+	"checked": Color(0.232, 0.566, 0.61),
+	"event_point": Color.REBECCA_PURPLE,
+	"hinted": Color.LIGHT_SEA_GREEN,
+	
+	"timeline_path": Color.CORNFLOWER_BLUE,
+	"route_path": Color.HOT_PINK,
+	
+	"default_popup": Color.GREEN,
+	"scout_popup": Color.MEDIUM_PURPLE,
+	
+	"death_link": Color.MAROON,
+	
+	"unhighlighted": Color(0.5, 0.5, 0.5),
+	
+	"temp_player_state": Color.AQUA,
+	"best_saves": Color.GOLDENROD,
+	
+	"shape_visual": Color(0.0, 0.795, 1.0, 0.543),
+}
+
 
 ## All of the [Main.Application]s
 var applications: Array[Application] = [
@@ -208,6 +243,10 @@ var wheel_rotation := "0":
 		wheel_rotation = v
 		rotation_changed.emit()
 
+
+var color_mappings: Dictionary[String, Color] = DEFAULT_COLOR_MAPPINGS.duplicate()
+
+
 ## The default preference values
 var default_preferences: Dictionary[String, Variant] = {}
 ## Preferences that do not have an associated node
@@ -263,6 +302,8 @@ var non_node_preferences: Dictionary[String, Variant] = {
 	
 	"SETTINGS>VISIBLE_TABS": $TabContainer/Settings,
 	
+	"COLORS>COLORS": $TabContainer/Settings/ScrollContainer/VBoxContainer/ColorsHandler,
+	
 	"GRAPHICS>UI_SCALE": $TabContainer/Settings/ScrollContainer/VBoxContainer/GraphicsFoldable/VBoxContainer/UiScale,
 	"GRAPHICS>UI_SCALE_HOTKEYS": $TabContainer/Settings/ScrollContainer/VBoxContainer/GraphicsFoldable/VBoxContainer/UiScaleHotkeys,
 	"GRAPHICS>POPUPS_FONT_SIZE": $TabContainer/Settings/ScrollContainer/VBoxContainer/GraphicsFoldable/VBoxContainer/PopupScale,
@@ -270,6 +311,8 @@ var non_node_preferences: Dictionary[String, Variant] = {
 	"DATA>DATA_OVERRIDE_MODE": $TabContainer/Settings/ScrollContainer/VBoxContainer/DataSettings/VBoxContainer/HBoxContainer/DataOverrideMode,
 	"DATA>USE_AP_DATA_AS_OVERRIDE_WHEN_PLAYING": $TabContainer/Settings/ScrollContainer/VBoxContainer/DataSettings/VBoxContainer/ArchipelagoData/VBoxContainer/OverrideWithAPData,
 }
+
+@onready var colors_handler: ColorsHandler = $TabContainer/Settings/ScrollContainer/VBoxContainer/ColorsHandler
 
 
 func _ready() -> void:
@@ -914,13 +957,13 @@ func update_reachable() -> void:
 ## Updates the location group labels for mel and capucine
 func update_loc_group_labels() -> void:
 	var group_labels: Control = get_node("TabContainer/Map/SubViewportContainer/SubViewport/Node2D/LocGroupLabels")
-	group_labels.get_node("Mel").self_modulate = LogicLevel.LEVEL_COLORS[await theoretical_logic("HUB_hub_shop", "Mel Freed")]
+	group_labels.get_node("Mel").self_modulate = LogicLevel.get_logic_level_color(await theoretical_logic("HUB_hub_shop", "Mel Freed"))
 	group_labels.get_node("MelLabels/Init").self_modulate = group_labels.get_node("Mel").self_modulate
 	group_labels.get_node("MelLabels/Gratitude").self_modulate = group_labels.get_node("Mel").self_modulate
 	for i in range(1, 4):
-		group_labels.get_node("MelLabels/Scrap%d" % i).self_modulate = LogicLevel.LEVEL_COLORS[await theoretical_logic("HUB_hub_shop", "Mel Freed and %d Scrapling%s" % [i, "" if i == 1 else "s"])]
+		group_labels.get_node("MelLabels/Scrap%d" % i).self_modulate = LogicLevel.get_logic_level_color(await theoretical_logic("HUB_hub_shop", "Mel Freed and %d Scrapling%s" % [i, "" if i == 1 else "s"]))
 	
-	group_labels.get_node("Capucine").self_modulate = LogicLevel.LEVEL_COLORS[await theoretical_logic("LQ_ruins_hall_C1", "BOSS:VINE")]
+	group_labels.get_node("Capucine").self_modulate = LogicLevel.get_logic_level_color(await theoretical_logic("LQ_ruins_hall_C1", "BOSS:VINE"))
 
 
 ## Returns all reachable locations
@@ -1142,11 +1185,11 @@ func update_map() -> void:
 		point.base_color = Color(0, 0, 0)
 		if highlight_reachable_rows:
 			if reachable_rooms.has(room.room_id):
-				point.base_color = TransitionPanel.LOGIC_LEVEL_COLORS["intended"]
+				point.base_color = color_mappings["intended"]
 			elif simple_reachable_rooms.has(room.room_id):
-				point.base_color = TransitionPanel.LOGIC_LEVEL_COLORS["simple"]
+				point.base_color = color_mappings["simple"]
 			elif advanced_reachable_rooms.has(room.room_id):
-				point.base_color = TransitionPanel.LOGIC_LEVEL_COLORS["advanced"]
+				point.base_color = color_mappings["advanced"]
 		point.name = room.room_id
 		point.id = room.room_id
 		point.position = Vector2(get_rotated_position(room.coords)) / 5 * Vector2(1, -1)
@@ -1163,7 +1206,7 @@ func update_map() -> void:
 			if is_equal_approx(line.default_color.s, 0):
 				line.z_index = 0
 			else:
-				line.z_index = 3 - transition.LOGIC_LEVEL_COLORS.values().find(transition.modulate)
+				line.z_index = 3 - Globals.main.color_mappings.values().find(transition.modulate)
 		line.base_color = line.default_color
 		line.transition_panel = transition
 		line.add_point($TabContainer/Map/SubViewportContainer/SubViewport/Node2D/Points.get_node(transition.from).position)
@@ -1196,11 +1239,11 @@ func update_map() -> void:
 		var reachable_color = Color(0.7, 0.7, 0.7)
 		if highlight_reachable_rows:
 			if reachable_locations.has(loc_panel):
-				reachable_color = TransitionPanel.LOGIC_LEVEL_COLORS["intended"]
+				reachable_color = color_mappings["intended"]
 			elif simple_reachable_locations.has(loc_panel):
-				reachable_color = TransitionPanel.LOGIC_LEVEL_COLORS["simple"]
+				reachable_color = color_mappings["simple"]
 			elif advanced_reachable_locations.has(loc_panel):
-				reachable_color = TransitionPanel.LOGIC_LEVEL_COLORS["advanced"]
+				reachable_color = color_mappings["advanced"]
 		point.self_modulate = reachable_color
 		point.scale = Vector2.ONE * clampf(((35.0 - map_node.get_node("Camera2D").zoom.x) / 25.0), 0.4, 1.0)
 		loc_panel.modulate = reachable_color
@@ -1262,10 +1305,10 @@ func update_map() -> void:
 		
 		point.set_meta("line", line)
 		if is_location_event(loc_panel):
-			point.self_modulate = Color.REBECCA_PURPLE
+			point.self_modulate = color_mappings["event_point"]
 		elif Archipelago.is_ap_connected():
 			if hint_locs.has(loc_panel.serialize()):
-				point.self_modulate = Color.LIGHT_SEA_GREEN
+				point.self_modulate = color_mappings["hinted"]
 	
 	for panel: LocationPanel in $TabContainer/NonLocationComponents/VBoxContainer.get_children():
 		var icon := preload("res://Scenes/map_icon.tscn").instantiate()
@@ -1396,11 +1439,11 @@ func update_go_mode() -> void:
 	if level == LogicLevel.LogicLevels.NONE:
 		go_mode = false
 		$TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/GoModeLabel.text = "NO GO MODE"
-		$TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/GoModeLabel.label_settings.font_color = Color.RED
+		$TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/GoModeLabel.label_settings.font_color = color_mappings["impossible"]
 	else:
 		go_mode = true
 		$TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/GoModeLabel.text = "GO MODE"
-		$TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/GoModeLabel.label_settings.font_color = LogicLevel.LEVEL_COLORS[level]
+		$TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/GoModeLabel.label_settings.font_color = LogicLevel.get_logic_level_color(level)
 
 
 func get_reachable_rooms_level(level: LogicLevel.LogicLevels) -> Array[String]:
@@ -1515,6 +1558,8 @@ func get_preference(key: String) -> Variant:
 		match settings_key:
 			"VISIBLE_TABS":
 				return $TabContainer/Settings.get_visible_tabs()
+	elif node == colors_handler:
+		return node.get_serializable()
 	else:
 		printerr("Unrecognised node for %s" % node.get_path())
 	return ""
@@ -1565,6 +1610,10 @@ func set_preference(entry: String, value: Variant) -> void:
 		var typed: Array[String]
 		typed.assign(value)
 		node.choose_tab_set(typed)
+	elif node == colors_handler:
+		var typed: Dictionary[String, String]
+		typed.assign(value)
+		node.load_preferences(typed)
 
 
 func add_scrollbar_backgrounds() -> void:

@@ -26,7 +26,7 @@ var save_index: int:
 		if is_inside_tree():
 			if get_child_count() > 0:
 				$H/OrderLabel.text = "#%d" % (v + 1)
-				$H/OrderLabel.self_modulate = Color.GOLDENROD if v < 3 else Color.WHITE
+				$H/OrderLabel.self_modulate = Globals.main.color_mappings["best_saves"] if v < 3 else Color.WHITE
 				
 				if v < 3:
 					if file_name != "slot_%d" % v and not file_name.is_empty():

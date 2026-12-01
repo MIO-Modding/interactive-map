@@ -17,7 +17,7 @@ func _ready() -> void:
 	camera.zoom_changed.connect(func(v): width = 1 / ceilf(v / 10))
 
 
-func highlight(color := Color.HOT_PINK, end := Signal()) -> void:
+func highlight(color := Globals.main.color_mappings["route_path"], end := Signal()) -> void:
 	override_color = color
 	if not end.is_null():
 		await end

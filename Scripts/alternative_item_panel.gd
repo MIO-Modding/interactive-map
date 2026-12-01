@@ -32,11 +32,11 @@ func update(grid_type: int = 0) -> void:
 	if item_category.is_empty():
 		$H/Name.text = item.get_node("Name").text
 		visible = item.visible
-		modulate = Color.WHITE if item.highlighted else Color(0.5, 0.5, 0.5)
+		modulate = Color.WHITE if item.highlighted else Globals.main.color_mappings["unhighlighted"]
 	else:
 		$H/Name.text = item_category
 		visible = any_items_can(func(e): return e.visible)
-		modulate = Color.WHITE if any_items_can(func(e): return e.highlighted) else Color(0.5, 0.5, 0.5)
+		modulate = Color.WHITE if any_items_can(func(e): return e.highlighted) else Globals.main.color_mappings["unhighlighted"]
 		
 		var items := get_items_in_category()
 		var logic: Callable = func(e: Item): return Main.player_state.prog_items.has(e.item_name)

@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://brxeotmrauqde" path="res://Scripts/info_link_button.gd" id="18_hibaj"]
 [ext_resource type="Script" uid="uid://clntugf7i5sqp" path="res://Scripts/timeline_manager.gd" id="18_pdsj5"]
 [ext_resource type="Script" uid="uid://j5ty7u3yqeeu" path="res://Scripts/check_option_button.gd" id="19_fevyy"]
+[ext_resource type="Script" uid="uid://6eekuhjb5x35" path="res://Scripts/colors_handler.gd" id="21_ueoa1"]
 [ext_resource type="Script" uid="uid://dqj1c3lt2hndy" path="res://Scripts/info_page_button.gd" id="25_1w6v2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1dvcg"]
@@ -58,7 +59,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-current_tab = 6
+current_tab = 11
 drag_to_rearrange_enabled = true
 
 [node name="RoomRequirements" type="ScrollContainer" parent="TabContainer" unique_id=829962176]
@@ -498,6 +499,7 @@ layout_mode = 2
 text = "Close"
 
 [node name="Map" type="Control" parent="TabContainer" unique_id=9687787]
+visible = false
 layout_mode = 2
 script = ExtResource("3_jjvhh")
 metadata/_tab_index = 6
@@ -514,7 +516,7 @@ metadata/_edit_lock_ = true
 [node name="SubViewport" type="SubViewport" parent="TabContainer/Map/SubViewportContainer" unique_id=1386038727]
 handle_input_locally = false
 size = Vector2i(1152, 617)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="Node2D" parent="TabContainer/Map/SubViewportContainer/SubViewport" unique_id=82726750 instance=ExtResource("3_8gbba")]
 
@@ -850,6 +852,7 @@ layout_mode = 2
 text = "Add Quitout"
 
 [node name="Description" type="Label" parent="TabContainer/Map/MapSettings/H/TimelinePlayback/VBoxContainer" unique_id=719119157]
+custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "None Selected"
@@ -1341,7 +1344,6 @@ text = "AP Players Folder"
 icon = ExtResource("14_k12tt")
 
 [node name="Settings" type="Control" parent="TabContainer" unique_id=2031927539]
-visible = false
 layout_mode = 2
 script = ExtResource("11_d1ilt")
 metadata/_tab_index = 11
@@ -1505,6 +1507,16 @@ text = "Install Data"
 [node name="Versions" type="OptionButton" parent="TabContainer/Settings/ScrollContainer/VBoxContainer/DataSettings/VBoxContainer/ArchipelagoData/VBoxContainer/HBoxContainer" unique_id=339740298]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="ColorsHandler" type="FoldableContainer" parent="TabContainer/Settings/ScrollContainer/VBoxContainer" unique_id=56486001]
+layout_mode = 2
+folded = true
+title = "Colors"
+script = ExtResource("21_ueoa1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Settings/ScrollContainer/VBoxContainer/ColorsHandler" unique_id=1315616801]
+visible = false
+layout_mode = 2
 
 [node name="RevertFoldable" type="FoldableContainer" parent="TabContainer/Settings/ScrollContainer/VBoxContainer" unique_id=934204330]
 layout_mode = 2

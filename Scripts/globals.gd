@@ -106,7 +106,7 @@ func get_item(item: NetworkItem) -> void:
 	else:
 		item_name = item.get_name()
 	main.player_state.ap_prog_items.append(item_name)
-	trigger_popup("Received item: %s" % item_name, Color.GREEN, false, true)
+	trigger_popup("Received item: %s" % item_name, Globals.main.color_mappings["default_popup"], false, true)
 	
 	queued_refresh = true
 
@@ -132,7 +132,7 @@ func check_location(location: LocationPanel, send := true) -> void:
 		Archipelago.conn.scout(id, 0, func(e: NetworkItem): 
 			if e.dest_player_id == Archipelago.conn.player_id:
 				return
-			trigger_popup("Archipelago Item: " + Archipelago.conn.get_player_name(e.dest_player_id) + "'s " + e.get_name(), Color.CORNFLOWER_BLUE, main.get_preference("ARCHIPELAGO>PERSISTENT_SENT_ITEMS")))
+			trigger_popup("Archipelago Item: " + Archipelago.conn.get_player_name(e.dest_player_id) + "'s " + e.get_name(), Globals.main.color_mappings["timeline_path"], main.get_preference("ARCHIPELAGO>PERSISTENT_SENT_ITEMS")))
 		Archipelago.collect_location(id)
 
 
@@ -188,7 +188,7 @@ func get_item_name_to_id() -> Dictionary[String, int]:
 func receive_deathlink(source: String, cause: String, _json: Dictionary) -> void:
 	if Archipelago.is_ap_connected():
 		if Archipelago.is_deathlink():
-			trigger_popup("DeathLink from %s: %s" % [source, cause], Color.MAROON, true)
+			trigger_popup("DeathLink from %s: %s" % [source, cause], Globals.main.color_mappings["death_link"], true)
 
 
 func send_deathlink(cause: String) -> void:

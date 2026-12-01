@@ -38,7 +38,8 @@ func setup(line: Timeline, old_line: Timeline) -> void:
 	
 	if line != null:
 		$VBoxContainer/Active.text = line.timeline_name
-		$VBoxContainer/Description.text = line.get_object(0).get_description()
+		if line.get_object(0) != null:
+			$VBoxContainer/Description.text = line.get_object(0).get_description()
 		update_max_value(null, line)
 		line.object_added.connect(update_max_value)
 	else:
@@ -65,19 +66,19 @@ func update() -> void:
 			to_loc = current_obj.serialized_location
 		
 		if RoomPanel.are_rooms_connected(from, to_room) and not (current_obj is TimelineObject.TimelineTeleport or current_obj is TimelineObject.TimelineQuitout):
-			RoomPanel.highlight_route(from, to_room, Color.CORNFLOWER_BLUE, updated, true)
+			RoomPanel.highlight_route(from, to_room, Globals.main.color_mappings["timeline_path"], updated, true)
 		else:
-			RoomPanel.highlight_warp(from, to_room, Color.CORNFLOWER_BLUE, updated)
+			RoomPanel.highlight_warp(from, to_room, Globals.main.color_mappings["timeline_path"], updated)
 		await get_tree().process_frame
 		if not to_loc.is_empty():
 			var loc_panel := Globals.main.get_location_panel(to_loc)
 			var line: LocationLine = loc_panel.point_node.get_meta("line")
 			if line != null:
-				line.highlight(Color.CORNFLOWER_BLUE, updated)
+				line.highlight(Globals.main.color_mappings["timeline_path"], updated)
 	
 	var point_current_room := get_room(current_obj, true)
 	if not point_current_room.is_empty():
-		Globals.main.get_room_panel(point_current_room).point_node.highlight(Color.CORNFLOWER_BLUE + Color(0.2, 0.2, 0.2), updated)
+		Globals.main.get_room_panel(point_current_room).point_node.highlight(Globals.main.color_mappings["timeline_path"] + Color(0.2, 0.2, 0.2), updated)
 
 
 func get_current_object(deviation: int = 0, skip_notes := false) -> TimelineObject:

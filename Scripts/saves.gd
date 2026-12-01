@@ -36,7 +36,7 @@ func _ready() -> void:
 		button.pressed.connect(load_state.bind("temp"), CONNECT_ONE_SHOT)
 		var button_array: Array[Button]
 		button_array.append(button)
-		Globals.trigger_popup("Load the temporary player state?", Color.AQUA, true, false, button_array)
+		Globals.trigger_popup("Load the temporary player state?", Globals.main.color_mappings["best_saves"], true, false, button_array)
 
 
 func update_display() -> void:

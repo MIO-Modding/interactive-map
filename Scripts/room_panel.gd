@@ -66,11 +66,11 @@ func update() -> void:
 	var main: Main = $/root/Main
 	if main.highlight_reachable_rows:
 		if main.reachable_rooms.has(room_id):
-			modulate = TransitionPanel.LOGIC_LEVEL_COLORS.intended
+			modulate = Globals.main.color_mappings.intended
 		elif main.simple_reachable_rooms.has(room_id):
-			modulate = TransitionPanel.LOGIC_LEVEL_COLORS.simple
+			modulate = Globals.main.color_mappings.simple
 		elif main.advanced_reachable_rooms.has(room_id):
-			modulate = TransitionPanel.LOGIC_LEVEL_COLORS.advanced
+			modulate = Globals.main.color_mappings.advanced
 		else:
 			modulate = Color.WHITE
 
@@ -99,10 +99,10 @@ func highlight_path() -> void:
 	if room_id.is_empty():
 		return
 	var timer := get_tree().create_timer(5)
-	highlight_route(Globals.main.starting_room, room_id, Color.HOT_PINK, timer.timeout)
+	highlight_route(Globals.main.starting_room, room_id, Globals.main.color_mappings["route_path"], timer.timeout)
 
 
-static func highlight_route(from: String, to: String, color := Color.HOT_PINK, end := Signal(), defer := false):
+static func highlight_route(from: String, to: String, color := Globals.main.color_mappings["route_path"], end := Signal(), defer := false, result: Array[TransitionLine] = []):
 	var defer_list: Array[TransitionPanel]
 	
 	var path_string: String
@@ -111,6 +111,7 @@ static func highlight_route(from: String, to: String, color := Color.HOT_PINK, e
 	path_string = "->".join(path)
 	for i: TransitionPanel in Globals.main.get_node("TabContainer/TransitionRequirements/VBoxContainer").get_children():
 		if (i.from + "->" + i.to) in path_string or (i.to + "->" + i.from) in path_string:
+			result.append(i.transition_line)
 			if defer:
 				defer_list.append(i)
 			else:
@@ -123,7 +124,7 @@ static func highlight_route(from: String, to: String, color := Color.HOT_PINK, e
 			i.transition_line.highlight(color, end)
 
 
-static func highlight_warp(from: String, to: String, color := Color.HOT_PINK, end := Signal()):
+static func highlight_warp(from: String, to: String, color := Globals.main.color_mappings["route_path"], end := Signal()):
 	var line := WarpLine.new(Globals.main.get_room_panel(from), Globals.main.get_room_panel(to))
 	Globals.main.get_node("TabContainer/Map").map_node.get_node("WarpLines").add_child(line)
 	line.highlight(color, end)
@@ -173,7 +174,7 @@ class RoomPoint extends Polygon2D:
 	var id: String
 	
 	
-	func highlight(h_color := Color.HOT_PINK, end := Signal()) -> void:
+	func highlight(h_color := Globals.main.color_mappings["route_path"], end := Signal()) -> void:
 		override_color = h_color
 		if not end.is_null():
 			await end

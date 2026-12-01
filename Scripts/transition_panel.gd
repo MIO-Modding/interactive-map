@@ -1,11 +1,6 @@
 class_name TransitionPanel extends FeaturePanel
 
 
-const LOGIC_LEVEL_COLORS = {
-	"intended": Color(0.0, 1.0, 0.0, 1.0),
-	"simple": Color(1.0, 1.0, 0.0, 1.0),
-	"advanced": Color(1.0, 0.5, 0.0, 1.0)
-}
 const BASE_WIKITEXT = """
 # Location: %s -> %s
 
@@ -91,21 +86,21 @@ func update() -> void:
 		if $/root/Main.highlight_reachable_rows:
 			await get_tree().process_frame
 			if $/root/Main.reachable_rooms.has(from) and $/root/Main.in_logic(self):
-				modulate = LOGIC_LEVEL_COLORS["intended"]
+				modulate = Globals.main.color_mappings["intended"]
 			elif $/root/Main.simple_reachable_rooms.has(from) and $/root/Main.in_logic(self, LogicLevel.LogicLevels.SIMPLE_SKIPS):
-				modulate = LOGIC_LEVEL_COLORS["simple"]
+				modulate = Globals.main.color_mappings["simple"]
 			elif $/root/Main.advanced_reachable_rooms.has(from) and $/root/Main.in_logic(self, LogicLevel.LogicLevels.ADVANCED_SKIPS):
-				modulate = LOGIC_LEVEL_COLORS["advanced"]
+				modulate = Globals.main.color_mappings["advanced"]
 			else:
 				modulate = Color.WHITE
 			
 		else:
 			if get_logic_result(intended_logic):
-				modulate = LOGIC_LEVEL_COLORS["intended"]
+				modulate = Globals.main.color_mappings["intended"]
 			elif get_logic_result(simple_logic):
-				modulate = LOGIC_LEVEL_COLORS["simple"]
+				modulate = Globals.main.color_mappings["simple"]
 			elif get_logic_result(advanced_logic):
-				modulate = LOGIC_LEVEL_COLORS["advanced"]
+				modulate = Globals.main.color_mappings["advanced"]
 			else:
 				modulate = Color.WHITE
 

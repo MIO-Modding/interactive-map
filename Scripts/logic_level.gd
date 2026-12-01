@@ -9,13 +9,13 @@ enum LogicLevels {
 	ADVANCED_SKIPS, ## The player can preform advanced skips to be able to reach this room/location.
 }
 
-## The associated colors for [enum LogicLevels]
-const LEVEL_COLORS: Dictionary[LogicLevels, Color] = {
-	LogicLevels.NONE: Color.WHITE,
-	LogicLevels.INTENDED_LOGIC: Color.GREEN,
-	LogicLevels.SIMPLE_SKIPS: Color.YELLOW,
-	LogicLevels.ADVANCED_SKIPS: Color(1.0, 0.5, 0.0),
+const STRINGIFIED_LOGIC_LEVELS: Dictionary[LogicLevels, String] = {
+	LogicLevels.NONE: "none",
+	LogicLevels.INTENDED_LOGIC: "intended",
+	LogicLevels.SIMPLE_SKIPS: "simple",
+	LogicLevels.ADVANCED_SKIPS: "advanced"
 }
+
 
 var level: LogicLevels
 
@@ -29,6 +29,10 @@ var logic := Callable():
 			return logic
 		else:
 			return await string_to_logic(string, LogicLevels.INTENDED_LOGIC, Node.new())
+
+
+static func get_logic_level_color(logic_level: LogicLevels) -> Color:
+	return Globals.main.color_mappings[STRINGIFIED_LOGIC_LEVELS[logic_level]]
 
 
 static func get_logic_from_level(target_level: LogicLevels, node) -> Callable:
