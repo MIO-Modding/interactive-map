@@ -635,7 +635,8 @@ func on_finished_request(_result: int, _response_code: int, _headers: PackedStri
 			for i in range(3):
 				await get_tree().process_frame
 			update_map()
-			update_itempool.connect(update_map)
+			if not update_itempool.is_connected(update_map):
+				update_itempool.connect(update_map)
 		"non-location components":
 			non_location_components_sheet = non_location_components_sheet.filter(func(e): return not e[0].is_empty())
 			var skip_first := true

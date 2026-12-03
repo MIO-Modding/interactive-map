@@ -52,9 +52,8 @@ func toggle_tab_with_set(toggled_on: bool, tab_idx: int) -> void:
 
 func toggle_all_shown_tabs(toggled_on: bool) -> void:
 	for tab: Control in get_parent().get_children():
-		if tab == self:
-			continue
-		toggle_tab_with_set(toggled_on, tab.get_index())
+		if tab != self:
+			toggle_tab_with_set(toggled_on, tab.get_index())
 
 
 func toggle_tab_by_name(toggled_on: bool, tab_name: String) -> void:

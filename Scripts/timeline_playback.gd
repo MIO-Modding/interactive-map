@@ -94,13 +94,14 @@ func deliver_items(from: int, to: int, line := manager.active_timeline):
 	var list: Array[TimelineObject] = line.get_objects().slice(min(to, from), max(to, from))
 	for obj: TimelineObject in list:
 		if obj is TimelineObject.TimelineAcquire:
-			queued_refresh = true
-			if remove:
-				obj.location.checked = false
-				Globals.main.player_state.prog_items.erase(obj.location.vanilla_item)
-			else:
-				obj.location.checked = true
-				Globals.main.player_state.prog_items.append(obj.location.vanilla_item)
+			if obj.location != null:
+				queued_refresh = true
+				if remove:
+					obj.location.checked = false
+					Globals.main.player_state.prog_items.erase(obj.location.vanilla_item)
+				else:
+					obj.location.checked = true
+					Globals.main.player_state.prog_items.append(obj.location.vanilla_item)
 	if queued_refresh:
 		Globals.main.update_itempool.emit()
 
