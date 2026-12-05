@@ -108,7 +108,6 @@ func recieve_ap_data(_result: int, response_code: int, _headers: PackedStringArr
 	for sheet: String in data["sheets"]:
 		var lowered: String = sheet.to_lower()
 		if lowered.replace("bosscombat", "boss/combat") in Main.DATA_LINKS:
-			Globals.trigger_popup(lowered)
 			var file := FileAccess.open("%s/%s.csv" % [folder_path, lowered], FileAccess.WRITE)
 			file.store_csv_line(PackedStringArray(data["sheets"][sheet]["headers"]))
 			for row: PackedStringArray in data["sheets"][sheet]["rows"]:
