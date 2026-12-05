@@ -77,7 +77,7 @@ func update_available_ap_data() -> void:
 	Globals.main.ap_data_available.clear()
 	for folder in DirAccess.get_directories_at("user://Data/APData"):
 		Globals.main.ap_data_available.append(folder)
-	
+	Globals.trigger_popup(" + ".join(Globals.main.ap_data_available))
 	for i in range(versions_option.item_count):
 		versions_option.set_item_icon(i, preload("res://Sprites/ui/diamond_checked.svg") 
 				if Globals.main.ap_data_available.has(versions_option.get_item_text(i)) else preload("res://Sprites/ui/diamond.svg"))
