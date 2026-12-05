@@ -101,11 +101,9 @@ func recieve_ap_data(_result: int, response_code: int, _headers: PackedStringArr
 	Globals.main.requester_busy = false
 	if response_code == 404:
 		return
-	Globals.trigger_popup(str(response_code))
 	var folder_path: String = "user://Data/APData/" + version
 	if not DirAccess.dir_exists_absolute(folder_path):
 		DirAccess.make_dir_absolute(folder_path)
-	Globals.trigger_popup(str(body))
 	var data := XlsxParser.parse_data(body)
 	for sheet: String in data["sheets"]:
 		var lowered: String = sheet.to_lower()
