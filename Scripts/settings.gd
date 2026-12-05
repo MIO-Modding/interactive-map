@@ -77,7 +77,7 @@ func update_available_ap_data() -> void:
 	Globals.main.ap_data_available.clear()
 	for folder in DirAccess.get_directories_at("user://Data/APData"):
 		Globals.main.ap_data_available.append(folder)
-	Globals.trigger_popup(" + ".join(Globals.main.ap_data_available))
+	
 	for i in range(versions_option.item_count):
 		versions_option.set_item_icon(i, preload("res://Sprites/ui/diamond_checked.svg") 
 				if Globals.main.ap_data_available.has(versions_option.get_item_text(i)) else preload("res://Sprites/ui/diamond.svg"))
@@ -108,6 +108,7 @@ func recieve_ap_data(_result: int, response_code: int, _headers: PackedStringArr
 	for sheet: String in data["sheets"]:
 		var lowered: String = sheet.to_lower()
 		if lowered.replace("bosscombat", "boss/combat") in Main.DATA_LINKS:
+			Globals.trigger_popup(lowered)
 			var file := FileAccess.open("%s/%s.csv" % [folder_path, lowered], FileAccess.WRITE)
 			file.store_csv_line(PackedStringArray(data["sheets"][sheet]["headers"]))
 			for row: PackedStringArray in data["sheets"][sheet]["rows"]:
