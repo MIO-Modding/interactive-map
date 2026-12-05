@@ -34,18 +34,21 @@ static func parse_file(path: String) -> Dictionary:
 
 
 static func parse_data(bytes: PackedByteArray, source := "") -> Dictionary:
-	var tmp_path := "%s/excel_dt_tmp_%d.xlsx" % [OS.get_cache_dir(), Time.get_ticks_usec()]
+	DirAccess.make_dir_recursive_absolute("user://temp")
+	#var tmp_path := "%s/excel_dt_tmp_%d.xlsx" % [OS.get_cache_dir(), Time.get_ticks_usec()]
+	var tmp_path := "%s/excel_dt_tmp_%d.xlsx" % ["user://temp", Time.get_ticks_usec()]
 	var tmp := FileAccess.open(tmp_path, FileAccess.WRITE)
 	if tmp == null:
 		return _err("无法创建临时文件进行解析: %s" % source)
 	tmp.store_buffer(bytes)
+	tmp.flush()
 	tmp.close()
 	var zip := ZIPReader.new()
 	var err := zip.open(tmp_path)
 	var res: Dictionary = _err("Zip 结构打开失败（不是有效的 .xlsx）: %s (err=%d)" % [source, err])
 	if err == OK:
 		res = _parse_zip(zip, source)
-	DirAccess.remove_absolute(tmp_path)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_path))
 	return res
 
 
