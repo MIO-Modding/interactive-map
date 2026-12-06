@@ -247,6 +247,9 @@ var wheel_rotation := "0":
 var color_mappings: Dictionary[String, Color] = DEFAULT_COLOR_MAPPINGS.duplicate()
 
 
+var marker_set: MarkerSet
+
+
 ## The default preference values
 var default_preferences: Dictionary[String, Variant] = {}
 ## Preferences that do not have an associated node
@@ -265,6 +268,7 @@ var non_node_preferences: Dictionary[String, Variant] = {
 	"MAP_SETTINGS>ROOM_POINTS": $TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/RoomPoints,
 	"MAP_SETTINGS>TRANSITIONS": $TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Transitions,
 	"MAP_SETTINGS>LOCATIONS": $TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Locations,
+	"MAP_SETTINGS>MARKERS": $TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Markers,
 	"MAP_SETTINGS>MAP_IMAGE_TYPE": $TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/MapImageType,
 	"MAP_SETTINGS>MAP_ROTATION": $TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Rotation,
 	"MAP_SETTINGS>ICON_STYLE": $TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/IconStyle,
@@ -316,6 +320,7 @@ var non_node_preferences: Dictionary[String, Variant] = {
 
 
 func _ready() -> void:
+	MarkerSet.setup()
 	for app: Application in applications:
 		if not non_node_preferences.has(app.patch_notes_preference_entry):
 			non_node_preferences[app.patch_notes_preference_entry] = "0.0.0"
@@ -1248,7 +1253,9 @@ func update_map() -> void:
 			$TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Filters/VBoxContainer/TypeFilter.add_item(loc_panel.type)
 			$TabContainer/PlayerState/ItemsPanel/VBoxContainer/Operations/ScrollContainer/VBoxContainer/Filters/Box/CategoryFilter/ToggleGrid.add_toggle(loc_panel.type, true)
 		
-		var point: LocationIcon = preload("res://Scenes/location_icon.tscn").instantiate()
+		var base: BaseIcon = preload("res://Scenes/base_icon.tscn").instantiate()
+		base.set_script(preload("res://Scripts/location_icon.gd"))
+		var point: LocationIcon = base
 		point.set_meta("panel", loc_panel)
 		point.icon_type = loc_panel.type
 		var reachable_color = Color(0.7, 0.7, 0.7)
@@ -1404,10 +1411,17 @@ func line_clicked(line: TransitionLine) -> void:
 
 
 ## Shows the [LocationPanel] or [RoomPanel] when a [param point] is clicked 
-## (checks the location if it's a location point, [param double_click] is true, and [member double_click_checks_locations
+## (checks the location if it's a location point, [param double_click] is true, and [member double_click_checks_locations] is true)
 func point_clicked(point: Node2D, double_click := false) -> void:
 	for i in $TabContainer/Map/ScrollContainer/PanelContainer/VBoxContainer.get_children():
-		i.queue_free()
+		if i is MarkerPanel:
+			i.get_parent().remove_child(i)
+		else:
+			i.queue_free()
+	
+	if point is Marker:
+		$TabContainer/Map/ScrollContainer/PanelContainer/VBoxContainer.add_child(point.panel)
+		return
 	
 	if point.has_meta("panel"):
 		var panel: LocationPanel = point.get_meta("panel")

@@ -67,11 +67,12 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(update_alignment)
 	update_alignment()
 	
+	archipelago_folder = find_archipelago_dir()
+	
+	await Globals.main.finished_requesting
 	for i in Globals.starting_loc_list:
 		%OptionsGrid/Start.add_item(i)
 	%OptionsGrid/Start.select(0)
-	
-	archipelago_folder = find_archipelago_dir()
 
 
 func update_alignment() -> void:

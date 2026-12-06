@@ -33,9 +33,12 @@ class_name Vector2iBox extends HBoxContainer
 				$YSpin.max_value = value.y
 @export var values: Vector2i:
 	set(value):
-		values = Vector2i(clampi(value.x, minimums.x, maximums.x), clampi(value.y, minimums.y, maximums.y))
-		value_changed.emit(values)
-		if is_inside_tree():
+		print(values)
+		print(value)
+		value = Vector2i(clampi(value.x, minimums.x, maximums.x), clampi(value.y, minimums.y, maximums.y))
+		if values != value:
+			values = value
+			value_changed.emit(values)
 			if get_child_count() > 0:
 				$XSpin.value = value.x
 				$YSpin.value = value.y

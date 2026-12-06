@@ -328,6 +328,10 @@ func _on_map_icons_toggled(toggled_on: bool) -> void:
 	map_node.get_node("Icons").visible = toggled_on
 
 
+func _on_markers_toggled(toggled_on: bool) -> void:
+	map_node.get_node("Markers").visible = toggled_on
+
+
 func _on_tubes_back_toggled(toggled_on: bool) -> void:
 	map_node.get_node("Mazes/TubesBack").visible = toggled_on
 

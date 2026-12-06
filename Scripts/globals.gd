@@ -334,3 +334,15 @@ static func free_all_children(node: Node, queue := true) -> void:
 			i.queue_free()
 		else:
 			i.free()
+
+
+static func get_coords(pos: Vector2) -> Vector2:
+	return pos * 5 * Vector2(1, -1)
+
+
+static func get_coords_integer(pos: Vector2i) -> Vector2i:
+	return pos * 5 * Vector2i(1, -1)
+
+
+static func get_pos(coords: Vector2) -> Vector2:
+	return coords / 5 * Vector2(1, -1)

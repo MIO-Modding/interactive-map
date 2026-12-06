@@ -59,7 +59,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-current_tab = 11
+current_tab = 6
 drag_to_rearrange_enabled = true
 
 [node name="RoomRequirements" type="ScrollContainer" parent="TabContainer" unique_id=829962176]
@@ -499,7 +499,6 @@ layout_mode = 2
 text = "Close"
 
 [node name="Map" type="Control" parent="TabContainer" unique_id=9687787]
-visible = false
 layout_mode = 2
 script = ExtResource("3_jjvhh")
 metadata/_tab_index = 6
@@ -516,7 +515,7 @@ metadata/_edit_lock_ = true
 [node name="SubViewport" type="SubViewport" parent="TabContainer/Map/SubViewportContainer" unique_id=1386038727]
 handle_input_locally = false
 size = Vector2i(1152, 617)
-render_target_update_mode = 0
+render_target_update_mode = 4
 
 [node name="Node2D" parent="TabContainer/Map/SubViewportContainer/SubViewport" unique_id=82726750 instance=ExtResource("3_8gbba")]
 
@@ -586,6 +585,11 @@ text = "Locations"
 [node name="MapIcons" type="CheckButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=941201915]
 layout_mode = 2
 text = "Map Icons"
+
+[node name="Markers" type="CheckButton" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=1346536110]
+layout_mode = 2
+button_pressed = true
+text = "Markers"
 
 [node name="Mazes" type="FoldableContainer" parent="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer" unique_id=1824082555]
 layout_mode = 2
@@ -1344,6 +1348,7 @@ text = "AP Players Folder"
 icon = ExtResource("14_k12tt")
 
 [node name="Settings" type="Control" parent="TabContainer" unique_id=2031927539]
+visible = false
 layout_mode = 2
 script = ExtResource("11_d1ilt")
 metadata/_tab_index = 11
@@ -1961,6 +1966,7 @@ text = "Confirm"
 [connection signal="toggled" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Transitions" to="TabContainer/Map" method="_on_transitions_toggled"]
 [connection signal="toggled" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Locations" to="TabContainer/Map" method="_on_locations_toggled"]
 [connection signal="toggled" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/MapIcons" to="TabContainer/Map" method="_on_map_icons_toggled"]
+[connection signal="toggled" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Markers" to="TabContainer/Map" method="_on_markers_toggled"]
 [connection signal="toggled" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Mazes/VBoxContainer/TubesBack" to="TabContainer/Map" method="_on_tubes_back_toggled"]
 [connection signal="toggled" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/Mazes/VBoxContainer/TubesFront" to="TabContainer/Map" method="_on_tubes_front_toggled"]
 [connection signal="item_selected" from="TabContainer/Map/MapSettings/H/Foldable/VBoxContainer/MapImageType" to="TabContainer/Map" method="_on_map_image_type_item_selected"]
