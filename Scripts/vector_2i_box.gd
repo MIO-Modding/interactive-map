@@ -33,8 +33,6 @@ class_name Vector2iBox extends HBoxContainer
 				$YSpin.max_value = value.y
 @export var values: Vector2i:
 	set(value):
-		print(values)
-		print(value)
 		value = Vector2i(clampi(value.x, minimums.x, maximums.x), clampi(value.y, minimums.y, maximums.y))
 		if values != value:
 			values = value

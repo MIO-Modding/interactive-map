@@ -501,7 +501,7 @@ func on_finished_request(_result: int, _response_code: int, _headers: PackedStri
 					
 					if panel.room_id != "ST_security_fall_P1":
 						$TabContainer/PlayerState/ControlPanel/ScrollContainer/VBoxContainer/HBoxContainer/StartingLocation.add_item(panel.room_id)
-					if not panel.room_id in Globals.starting_loc_list:
+					if not panel.room_id in Globals.starting_loc_list and get_row_value(row, columns, "Starting Room?") == "TRUE":
 						Globals.starting_loc_list.append(panel.room_id)
 					
 					panel.astar_id = panel_id
