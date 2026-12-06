@@ -28,7 +28,7 @@ const DATA_LINKS: Dictionary[String, String] = {
 
 ## The columns used for each data set
 const KIND_MAXES: Dictionary[String, int] = {
-	"room requirements": 12,
+	"room requirements": 13,
 	"items": 10,
 	"transition requirements": 8,
 	"location requirements": 15,
@@ -488,14 +488,16 @@ func on_finished_request(_result: int, _response_code: int, _headers: PackedStri
 					panel.logical_coords_description = get_row_value(row, columns, "Center Description")
 					panel.notes = get_row_value(row, columns, "Remarks")
 					panel.coords = get_vector2i_value(row, columns, "Room Text Position")
+					
 					update_transitions.connect(panel.update)
 					panel.hide()
-					
 					$TabContainer/Map/SubViewportContainer/SubViewport/Node2D/Panels.add_child(panel)
 					panel.update()
 					
 					if panel.room_id != "ST_security_fall_P1":
 						$TabContainer/PlayerState/ControlPanel/ScrollContainer/VBoxContainer/HBoxContainer/StartingLocation.add_item(panel.room_id)
+					if not panel.room_id in Globals.starting_loc_list:
+						Globals.starting_loc_list.append(panel.room_id)
 					
 					panel.astar_id = panel_id
 					astar_web.add_point(panel_id, panel.coords)
@@ -744,6 +746,7 @@ func clear_all_data() -> void:
 	for thing in things_to_clear:
 		thing.clear()
 	astar_web.clear()
+	Globals.starting_loc_list = [Globals.ABSOLUTE_STARTING_ROOM]
 
 
 ## Requests the other info needed

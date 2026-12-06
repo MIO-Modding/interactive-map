@@ -16,7 +16,7 @@ var is_active := false:
 		$V/H/Active.disabled = v
 
 
-func _init(t_name: String = "", start: String = Globals.STARTING_LOC_LIST[0], add_start := true) -> void:
+func _init(t_name: String = "", start: String = Globals.ABSOLUTE_STARTING_ROOM, add_start := true) -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	
 	var v_box := VBoxContainer.new()

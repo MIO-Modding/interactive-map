@@ -67,7 +67,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(update_alignment)
 	update_alignment()
 	
-	for i in Globals.STARTING_LOC_LIST:
+	for i in Globals.starting_loc_list:
 		%OptionsGrid/Start.add_item(i)
 	%OptionsGrid/Start.select(0)
 	

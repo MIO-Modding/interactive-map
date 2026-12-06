@@ -1,7 +1,10 @@
 extends Node
 
 
-const STARTING_LOC_LIST: Array[String] = ["ST_security_fall_P1", "LQ_city_hall_C2", "GA_vin_terrace_P3", "LQ_vin_intro", "GA_root_conex_P2"]
+const ABSOLUTE_STARTING_ROOM = "ST_security_fall_P1"
+
+
+var starting_loc_list: Array[String] = [ABSOLUTE_STARTING_ROOM]
 
 var main: Main
 
@@ -58,8 +61,8 @@ func connect_script(_conn: ConnectionInfo, _json: Dictionary) -> void:
 	if start_index > -1:
 		var node: OptionButton = main.get_node("TabContainer/PlayerState/ControlPanel/ScrollContainer/VBoxContainer/HBoxContainer/StartingLocation")
 		for i in range(node.get_item_count()):
-			if node.get_item_text(i) in STARTING_LOC_LIST:
-				if STARTING_LOC_LIST.find(node.get_item_text(i)) == start_index:
+			if node.get_item_text(i) in starting_loc_list:
+				if starting_loc_list.find(node.get_item_text(i)) == start_index:
 					node.select(i)
 					node.item_selected.emit(i)
 					break

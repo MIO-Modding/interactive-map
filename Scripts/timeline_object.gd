@@ -155,7 +155,7 @@ class TimelineRoomObject extends TimelineObject:
 						break
 	
 	
-	func _init(room: String = Globals.STARTING_LOC_LIST[0]):
+	func _init(room: String = Globals.ABSOLUTE_STARTING_ROOM):
 		super()
 		
 		var option := OptionButton.new()
@@ -196,7 +196,7 @@ class TimelineRoomObject extends TimelineObject:
 class TimelineStart extends TimelineRoomObject:
 	
 	
-	func _init(room: String = Globals.STARTING_LOC_LIST[0]):
+	func _init(room: String = Globals.ABSOLUTE_STARTING_ROOM):
 		super(room)
 		
 		$O/LeftArrow.hide()
@@ -218,7 +218,7 @@ class TimelineStart extends TimelineRoomObject:
 class TimelineMove extends TimelineRoomObject:
 	
 	
-	func _init(room: String = Globals.STARTING_LOC_LIST[0]):
+	func _init(room: String = Globals.ABSOLUTE_STARTING_ROOM):
 		super(room)
 		
 		main_display = "Move To:"
@@ -292,7 +292,7 @@ class TimelineAcquire extends TimelineObject:
 class TimelineCheckpoint extends TimelineRoomObject:
 	
 	
-	func _init(room: String = Globals.STARTING_LOC_LIST[0]):
+	func _init(room: String = Globals.ABSOLUTE_STARTING_ROOM):
 		super(room)
 		
 		main_display = "Checkpoint At:"
@@ -334,7 +334,7 @@ class TimelineQuitout extends TimelineObject:
 class TimelineTeleport extends TimelineRoomObject:
 	
 	
-	func _init(room: String = Globals.STARTING_LOC_LIST[0]):
+	func _init(room: String = Globals.ABSOLUTE_STARTING_ROOM):
 		super(room)
 		
 		main_display = "Teleport To:"
