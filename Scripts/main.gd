@@ -1221,7 +1221,7 @@ func update_map() -> void:
 			if is_equal_approx(line.default_color.s, 0):
 				line.z_index = 0
 			else:
-				line.z_index = 3 - Globals.main.color_mappings.values().find(transition.modulate)
+				line.z_index = 4 - color_mappings.values().find(transition.modulate)
 		line.base_color = line.default_color
 		line.transition_panel = transition
 		line.add_point($TabContainer/Map/SubViewportContainer/SubViewport/Node2D/Points.get_node(transition.from).position)
