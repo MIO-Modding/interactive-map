@@ -594,6 +594,7 @@ func on_finished_request(_result: int, _response_code: int, _headers: PackedStri
 				panel.scoutable = get_row_value(row, columns, "Scoutable") == "TRUE"
 				if not "Scoutable" in columns:
 					panel.scoutable = panel.serialize() in LocationPanel.OLD_SCOUTABLE_LOCS
+				panel.nacre_amount = get_row_value(row, columns, "Nacre Amount", "0").to_int()
 				
 				reset_logic.connect(panel.reset_logic)
 				update_transitions.connect(panel.update)

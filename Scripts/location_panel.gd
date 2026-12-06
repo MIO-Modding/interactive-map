@@ -98,6 +98,7 @@ var type: String:
 		type = v
 		$HBoxContainer/Type.text = v
 var scoutable: bool
+var nacre_amount: int
 
 var checked := false:
 	set(v):
