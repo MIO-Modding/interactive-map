@@ -163,11 +163,11 @@ func update_filter() -> void:
 			pass
 		1:
 			for i in location_points:
-				if not (i.get_meta("panel").serialize() in LocationPanel.SCOUTABLE_LOCS or i.get_meta("panel").loc_description.contains("Mel's Shop")):
+				if not i.get_meta("panel").scoutable:
 					hide_location_point(i)
 		2:
 			for i in location_points:
-				if i.get_meta("panel").serialize() in LocationPanel.SCOUTABLE_LOCS or i.get_meta("panel").loc_description.contains("Mel's Shop"):
+				if i.get_meta("panel").scoutable:
 					hide_location_point(i)
 	
 	if Archipelago.is_ap_connected():

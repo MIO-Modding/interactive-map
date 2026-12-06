@@ -32,7 +32,8 @@ Position: %s
 %s
 """
 
-const SCOUTABLE_LOCS: Array[String] = [
+
+const OLD_SCOUTABLE_LOCS: Array[String] = [
 	"HUB_hub_central: Acquired from Shii after donating enough Nacre",
 	"GA_bou_center_F1: Buy from Xelato for 10k Nacre",
 	"ST_cuves_goo_P9: Left Crucible",
@@ -96,6 +97,7 @@ var type: String:
 	set(v):
 		type = v
 		$HBoxContainer/Type.text = v
+var scoutable: bool
 
 var checked := false:
 	set(v):
@@ -130,8 +132,7 @@ func update() -> void:
 		else:
 			modulate = Color.WHITE
 	checked = Main.player_state.checked_locations.has(self)
-	$HBoxContainer/Scout.visible = Archipelago.is_ap_connected() and (
-		loc_description.contains("Buy from Mel's Shop") or SCOUTABLE_LOCS.has(serialize()))
+	$HBoxContainer/Scout.visible = Archipelago.is_ap_connected() and scoutable
 
 
 func reset_logic() -> void:
@@ -150,7 +151,7 @@ func get_wikitext() -> String:
 		Globals.fix_underscores(room_id), loc_description, region_name,
 		Globals.fix_underscores(room_id), region_name, decapitalize(loc_description),
 		type, vanilla_item,
-		("" if SCOUTABLE_LOCS.has(serialize()) else "not "),
+		("" if scoutable else "not "),
 		vanilla_item, Globals.fix_underscores(save_flag), type,
 		Globals.fix_underscores(intended_string), Globals.fix_underscores(simple_string), Globals.fix_underscores(advanced_string),
 		TransitionPanel.comp_info_string(intended_string), TransitionPanel.comp_info_string(simple_string), TransitionPanel.comp_info_string(advanced_string),

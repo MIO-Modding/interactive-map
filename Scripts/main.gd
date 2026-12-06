@@ -31,7 +31,7 @@ const KIND_MAXES: Dictionary[String, int] = {
 	"room requirements": 12,
 	"items": 10,
 	"transition requirements": 8,
-	"location requirements": 13,
+	"location requirements": 15,
 	"boss/combat requirements": 5,
 	"non-location components": 15,
 	"tubes": 9,
@@ -479,24 +479,23 @@ func on_finished_request(_result: int, _response_code: int, _headers: PackedStri
 					$TabContainer/RoomRequirements/GridContainer.add_child(label)
 				
 				if not skip_first:
+					#get_row_value(row, columns, "")
 					var panel: RoomPanel = preload("res://Scenes/room_panel.tscn").instantiate()
-					panel.region_name = row[columns["Region Name"]]
-					panel.room_id = row[columns["Room ID"]]
-					panel.connected_rooms.assign(Array(row[columns["Connected Rooms"]].split(", ")))
-					if not row[columns["Room Coordinates (logical center)"]].is_empty():
-						panel.logical_coords = str_to_var("Vector2i" + row[columns["Room Coordinates (logical center)"]])
-					panel.logical_coords_description = row[columns["Center Description"]]
-					panel.notes = row[columns["Remarks"]]
-					if not row[columns["Room Text Position"]].is_empty():
-						panel.coords = str_to_var("Vector2i" + row[columns["Room Text Position"]])
+					panel.region_name = get_row_value(row, columns, "Region Name")
+					panel.room_id = get_row_value(row, columns, "Room ID")
+					panel.connected_rooms.assign(Array(get_row_value(row, columns, "Connected Rooms").split(", ")))
+					panel.logical_coords = get_vector2i_value(row, columns, "Room Coordinates (logical center)")
+					panel.logical_coords_description = get_row_value(row, columns, "Center Description")
+					panel.notes = get_row_value(row, columns, "Remarks")
+					panel.coords = get_vector2i_value(row, columns, "Room Text Position")
 					update_transitions.connect(panel.update)
 					panel.hide()
 					
 					$TabContainer/Map/SubViewportContainer/SubViewport/Node2D/Panels.add_child(panel)
 					panel.update()
 					
-					if row[columns["Room ID"]] != "ST_security_fall_P1":
-						$TabContainer/PlayerState/ControlPanel/ScrollContainer/VBoxContainer/HBoxContainer/StartingLocation.add_item(row[columns["Room ID"]])
+					if panel.room_id != "ST_security_fall_P1":
+						$TabContainer/PlayerState/ControlPanel/ScrollContainer/VBoxContainer/HBoxContainer/StartingLocation.add_item(panel.room_id)
 					
 					panel.astar_id = panel_id
 					astar_web.add_point(panel_id, panel.coords)
@@ -512,17 +511,18 @@ func on_finished_request(_result: int, _response_code: int, _headers: PackedStri
 			for row in items_sheet:
 				if not skip_first:
 					var item: Item = preload("res://Scenes/item.tscn").instantiate()
-					item.item_name = row[columns["Item Name"]]
-					item.max_amount = row[columns["Amount"]].to_int()
-					item.room = row[columns["Room ID"]]
-					item.type = Item.ItemTypes[row[columns["Type"]].to_upper()]
+					item.item_name = get_row_value(row, columns, "Item Name")
+					item.max_amount = get_row_value(row, columns, "Amount").to_int()
+					item.room = get_row_value(row, columns, "Room ID")
+					item.type = Item.ItemTypes[get_row_value(row, columns, "Type").to_upper()]
 					if item.type == Item.ItemTypes.EVENT:
 						all_event_items.append(item.item_name)
-					item.classification = Item.ItemClassifications[row[columns["AP Classification"]].to_upper()]
-					item.save_entry = row[columns["Save Entry Key"]]
-					item.notes = row[columns["Remarks"]]
-					item.in_game_description = row[columns["In-Game Description"]]
-					item.category = row[columns["Item Category"]]
+					item.classification = Item.ItemClassifications[get_row_value(row, columns, "AP Classification").to_upper()]
+					item.save_entry = get_row_value(row, columns, "Save Entry Key")
+					item.notes = get_row_value(row, columns, "Remarks")
+					item.in_game_description = get_row_value(row, columns, "In-Game Description")
+					item.category = get_row_value(row, columns, "Item Category")
+					
 					update_itempool.connect(item.update)
 					
 					if item.item_name.contains("Old Core"):
@@ -553,14 +553,15 @@ func on_finished_request(_result: int, _response_code: int, _headers: PackedStri
 					continue
 				
 				var panel: TransitionPanel = preload("res://Scenes/transition_panel.tscn").instantiate()
-				panel.from = row[columns["From"]]
-				panel.to = row[columns["To"]]
-				panel.first_pass = row[columns["First Pass"]] == "TRUE"
-				panel.intended_string = row[columns["Intended Logic"]]
-				panel.simple_string = row[columns["Simple Skips"]]
-				panel.advanced_string = row[columns["Advanced Skips"]]
-				panel.door = row[columns["Door?"]]
-				panel.notes = row[columns["Remarks"]]
+				panel.from = get_row_value(row, columns, "From")
+				panel.to = get_row_value(row, columns, "To")
+				panel.first_pass = get_row_value(row, columns, "First Pass") == "TRUE"
+				panel.intended_string = get_row_value(row, columns, "Intended Logic")
+				panel.simple_string = get_row_value(row, columns, "Simple Skips")
+				panel.advanced_string = get_row_value(row, columns, "Advanced Skips")
+				panel.door = get_row_value(row, columns, "Door?")
+				panel.notes = get_row_value(row, columns, "Remarks")
+				
 				reset_logic.connect(panel.reset_logic)
 				update_transitions.connect(panel.update)
 				$TabContainer/TransitionRequirements/VBoxContainer.add_child(panel)
@@ -575,24 +576,25 @@ func on_finished_request(_result: int, _response_code: int, _headers: PackedStri
 				if skip_first:
 					skip_first = false
 					continue
-				if row[columns["Location Category"]] == "Junk Pile":
+				if get_row_value(row, columns, "Location Category") == "Junk Pile":
 					continue
 				
 				var panel: LocationPanel = preload("res://Scenes/location_panel.tscn").instantiate()
-				panel.region_name = row[columns["Region Name"]]
-				panel.room_id = row[columns["Room ID"]]
-				panel.loc_description = row[columns["Description of Location"]]
-				if row[columns["Location Coordinates"]] == "N/A":
-					panel.coords = Vector2i.ZERO
-				else:
-					panel.coords = str_to_var("Vector2i" + row[columns["Location Coordinates"]])
-				panel.vanilla_item = row[columns["Vanilla Location Reward"]]
-				panel.save_flag = row[columns["Flag"]]
-				panel.intended_string = row[columns["Intended Logic"]]
-				panel.simple_string = row[columns["Simple Skips"]]
-				panel.advanced_string = row[columns["Advanced Skips"]]
-				panel.notes = row[columns["Remarks"]]
-				panel.type = row[columns["Location Category"]]
+				panel.region_name = get_row_value(row, columns, "Region Name")
+				panel.room_id = get_row_value(row, columns, "Room ID")
+				panel.loc_description = get_row_value(row, columns, "Description of Location")
+				panel.coords = get_vector2i_value(row, columns, "Location Coordinates")
+				panel.vanilla_item = get_row_value(row, columns, "Vanilla Location Reward")
+				panel.save_flag = get_row_value(row, columns, "Flag")
+				panel.intended_string = get_row_value(row, columns, "Intended Logic")
+				panel.simple_string = get_row_value(row, columns, "Simple Skips")
+				panel.advanced_string = get_row_value(row, columns, "Advanced Skips")
+				panel.notes = get_row_value(row, columns, "Remarks")
+				panel.type = get_row_value(row, columns, "Location Category")
+				panel.scoutable = get_row_value(row, columns, "Scoutable") == "TRUE"
+				if not "Scoutable" in columns:
+					panel.scoutable = panel.serialize() in LocationPanel.OLD_SCOUTABLE_LOCS
+				
 				reset_logic.connect(panel.reset_logic)
 				update_transitions.connect(panel.update)
 				$TabContainer/LocationRequirements/VBoxContainer.add_child(panel)
@@ -612,23 +614,23 @@ func on_finished_request(_result: int, _response_code: int, _headers: PackedStri
 				
 				var loc_panel: LocationPanel
 				for loc: LocationPanel in boss_locations:
-					if loc.save_flag == row[columns["Save Flag"]]:
+					if loc.save_flag == get_row_value(row, columns, "Save Flag"):
 						loc_panel = loc
 				if loc_panel == null:
 					continue
 				
 				if loc_panel.advanced_string == "-":
 					if loc_panel.simple_string == "-":
-						loc_panel.advanced_string = combine_logic_strings(loc_panel.intended_string, row[columns["Advanced Skips"]])
+						loc_panel.advanced_string = combine_logic_strings(loc_panel.intended_string, get_row_value(row, columns, "Advanced Skips"))
 					else:
-						loc_panel.advanced_string = combine_logic_strings(loc_panel.simple_string, row[columns["Advanced Skips"]])
+						loc_panel.advanced_string = combine_logic_strings(loc_panel.simple_string, get_row_value(row, columns, "Advanced Skips"))
 				else:
-					loc_panel.advanced_string = combine_logic_strings(loc_panel.advanced_string, row[columns["Advanced Skips"]])
+					loc_panel.advanced_string = combine_logic_strings(loc_panel.advanced_string, get_row_value(row, columns, "Advanced Skips"))
 				if loc_panel.simple_string == "-":
-					loc_panel.simple_string = combine_logic_strings(loc_panel.intended_string, row[columns["Simple Skips"]])
+					loc_panel.simple_string = combine_logic_strings(loc_panel.intended_string, get_row_value(row, columns, "Simple Skips"))
 				else:
-					loc_panel.simple_string = combine_logic_strings(loc_panel.simple_string, row[columns["Simple Skips"]])
-				loc_panel.intended_string = combine_logic_strings(loc_panel.intended_string, row[columns["Intended Logic"]])
+					loc_panel.simple_string = combine_logic_strings(loc_panel.simple_string, get_row_value(row, columns, "Simple Skips"))
+				loc_panel.intended_string = combine_logic_strings(loc_panel.intended_string, get_row_value(row, columns, "Intended Logic"))
 			
 			await get_tree().process_frame
 			update_reachable()
@@ -649,20 +651,17 @@ func on_finished_request(_result: int, _response_code: int, _headers: PackedStri
 				
 				var panel: LocationPanel = preload("res://Scenes/location_panel.tscn").instantiate()
 				
-				panel.region_name = row[columns["Region Name"]]
-				panel.room_id = row[columns["Room ID"]]
-				panel.loc_description = row[columns["Description of Location"]]
-				if row[columns["Location Coordinates"]] == "N/A":
-					panel.coords = Vector2i.ZERO
-				else:
-					panel.coords = str_to_var("Vector2i" + row[columns["Location Coordinates"]])
-				panel.vanilla_item = row[columns["Vanilla Location Reward"]]
-				panel.save_flag = row[columns["Flag"]]
-				panel.intended_string = row[columns["Intended Logic"]]
-				panel.simple_string = row[columns["Simple Skips"]]
-				panel.advanced_string = row[columns["Advanced Skips"]]
-				panel.notes = row[columns["Remarks"]]
-				panel.type = row[columns["Location Category"]]
+				panel.region_name = get_row_value(row, columns, "Region Name")
+				panel.room_id = get_row_value(row, columns, "Room ID")
+				panel.loc_description = get_row_value(row, columns, "Description of Location")
+				panel.coords = get_vector2i_value(row, columns, "Location Coordinates")
+				panel.vanilla_item = get_row_value(row, columns, "Vanilla Location Reward")
+				panel.save_flag = get_row_value(row, columns, "Flag")
+				panel.intended_string = get_row_value(row, columns, "Intended Logic")
+				panel.simple_string = get_row_value(row, columns, "Simple Skips")
+				panel.advanced_string = get_row_value(row, columns, "Advanced Skips")
+				panel.notes = get_row_value(row, columns, "Remarks")
+				panel.type = get_row_value(row, columns, "Location Category")
 				
 				$TabContainer/NonLocationComponents/VBoxContainer.add_child(panel)
 				
@@ -671,7 +670,7 @@ func on_finished_request(_result: int, _response_code: int, _headers: PackedStri
 						overseer_connections[panel.room_id] = {
 							"overseer_name": panel.vanilla_item.replace("Network Gate", "Overseer"),
 							"checkpoint_flag": panel.save_flag,
-							"connected_checkpoints": row[columns["Connected Checkpoints"]].split(","),
+							"connected_checkpoints": get_row_value(row, columns, "Connected Checkpoints").split(","),
 							"connections": [],
 							"location_panel": panel,
 						}
@@ -697,15 +696,15 @@ func on_finished_request(_result: int, _response_code: int, _headers: PackedStri
 					continue
 				
 				var vertex := MazeVertex.new()
-				vertex.maze = row[columns["Tube"]]
-				vertex.vertex_id = row[columns["Segment"]]
-				vertex.from_vertex_id = row[columns["From"]]
-				vertex.region_name = row[columns["Region Name"]]
-				vertex.room_id = row[columns["Room ID"]]
-				vertex.type = MazeVertex.VertexType[row[columns["Type"]].to_snake_case().to_upper()]
-				vertex.coords = str_to_var("Vector2i" + row[columns["Vertex Position"]])
-				vertex.background = row[columns["Behind"]] == "TRUE"
-				vertex.notes = row[columns["Remarks"]]
+				vertex.maze = get_row_value(row, columns, "Tube")
+				vertex.vertex_id = get_row_value(row, columns, "Segment")
+				vertex.from_vertex_id = get_row_value(row, columns, "From")
+				vertex.region_name = get_row_value(row, columns, "Region Name")
+				vertex.room_id = get_row_value(row, columns, "Room ID")
+				vertex.type = MazeVertex.VertexType[get_row_value(row, columns, "Type").to_snake_case().to_upper()]
+				vertex.coords = get_vector2i_value(row, columns, "Vertex Position")
+				vertex.background = get_row_value(row, columns, "Behind") == "TRUE"
+				vertex.notes = get_row_value(row, columns, "Remarks")
 				if not vertex.maze in MazeVertex.all_mazes:
 					MazeVertex.all_mazes[vertex.maze] = []
 				MazeVertex.all_mazes[vertex.maze].append(vertex)
@@ -891,6 +890,17 @@ func parse_header_row(row: Array[String]) -> Dictionary[String, int]:
 		if not heading.is_empty():
 			columns[heading] = index
 	return columns
+
+
+func get_row_value(row: Array[String], columns: Dictionary[String, int], key: String, default := "", empty_to_default := true) -> String:
+	if not key in columns or columns[key] >= row.size() or (
+		(row[columns[key]].is_empty() or row[columns[key]] == "N/A") and empty_to_default):
+		return default
+	return row[columns[key]]
+
+
+func get_vector2i_value(row: Array[String], columns: Dictionary[String, int], key: String, default := Vector2i.ZERO) -> Vector2i:
+	return str_to_var("Vector2i" + get_row_value(row, columns, key, str(default)))
 
 
 ## 'Ands' two logic strings into one.
