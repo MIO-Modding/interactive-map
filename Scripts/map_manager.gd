@@ -1,6 +1,8 @@
 extends Control
 
 
+signal updated_lines
+
 const WHEEL_ROTATIONS = ["0", "120", "240"]
 
 ## where the map images need to be moved to in each rotation
@@ -214,6 +216,7 @@ func update_maze(maze: String = "") -> void:
 		if vertex.type == MazeVertex.VertexType.ENTRANCE: continue
 		var segment_node := MazeVertex.MazeSegmentNode.new()
 		segment_node.to_vertex = vertex
+		updated_lines.connect(segment_node.update)
 		maze_node.add_child(segment_node)
 
 

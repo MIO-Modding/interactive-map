@@ -56,5 +56,5 @@ class MazeSegmentNode extends Line2D:
 	func update() -> void:
 		clear_points()
 		if from_vertex != null:
-			add_point(from_vertex.coords / 5 * Vector2(1, -1))
-		add_point(to_vertex.coords / 5 * Vector2(1, -1))
+			add_point(Vector2(Globals.main.get_rotated_position(from_vertex.coords)) / 5 * Vector2(1, -1))
+		add_point(Vector2(Globals.main.get_rotated_position(to_vertex.coords)) / 5 * Vector2(1, -1))

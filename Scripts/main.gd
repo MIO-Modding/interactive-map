@@ -1352,6 +1352,7 @@ func update_map() -> void:
 		$TabContainer/Map/SubViewportContainer/SubViewport/Node2D/Icons.add_child(icon)
 	
 	$TabContainer/Map.update_filter()
+	$TabContainer/Map.updated_lines.emit()
 
 
 func get_hint_locs() -> Array[String]:
