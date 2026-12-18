@@ -4,6 +4,14 @@ class_name Settings extends Control
 const DEVSHEET_URL := "https://github.com/%s/releases/download/v%s/devsheet.xlsx"
 const WEB_DEVSHEET_URL := "https://raw.githubusercontent.com/MIO-Modding/interactive-map/main/RemoteData/%s.xlsx"
 
+const PLATFORMS: Array[String] = [
+	"Debug",
+	"Web",
+	"Windows",
+	"Linux",
+	"MacOS"
+]
+
 
 var presets: Array[TabsPreset] = [
 	TabsPreset.new("Map Only", "For those who only want to look at the map", ["Map", "Info"]),
@@ -39,6 +47,11 @@ func _ready() -> void:
 	get_parent().current_tab = 6
 	
 	$VBoxContainer/Version.text = get_version_text()
+	
+	for i in PLATFORMS:
+		if OS.has_feature(i.to_lower()):
+			$PlatformBox/CurrentPlatform.text = "Platform: " + i
+			break
 	
 	await Globals.main.finished_other_requests
 	
