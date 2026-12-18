@@ -1,6 +1,10 @@
 class_name Settings extends Control
 
 
+const DEVSHEET_URL := "https://github.com/%s/releases/download/v%s/devsheet.xlsx"
+const WEB_DEVSHEET_URL := "https://raw.githubusercontent.com/MIO-Modding/interactive-map/main/RemoteData/%s.xlsx"
+
+
 var presets: Array[TabsPreset] = [
 	TabsPreset.new("Map Only", "For those who only want to look at the map", ["Map", "Info"]),
 	TabsPreset.new("Basic", "The tabs you would most likely need", ["PlayerState", "Map", "Info", "Saves", "Links"]),
@@ -92,9 +96,15 @@ func request_ap_data(version: String) -> void:
 		await Globals.main.get_child(-1).request_completed
 		await get_tree().process_frame
 	
+	if version == "0.0.1":
+		Globals.trigger_popup("No data for v0.0.1", Color.CRIMSON)
+		return
+	
 	Globals.main.requester_busy = true
 	Globals.main.get_child(-1).request_completed.connect(recieve_ap_data.bind(version), CONNECT_ONE_SHOT)
-	Globals.main.get_child(-1).request("https://github.com/%s/releases/download/v%s/devsheet.xlsx" % [app_res.repo, version])
+	
+	var url: String = WEB_DEVSHEET_URL if OS.has_feature("web") else (DEVSHEET_URL % app_res.repo)
+	Globals.main.get_child(-1).request(url % version)
 
 
 func recieve_ap_data(_result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray, version: String) -> void:
